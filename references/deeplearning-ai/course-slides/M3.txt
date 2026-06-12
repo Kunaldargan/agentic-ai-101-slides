@@ -1,0 +1,562 @@
+Agentic AI
+M3: Tool use
+
+Tool Use
+What are tools?
+
+Simple tool execution
+
+What time
+is it?
+
+LLM
+
+Sorry. I do not
+have access to
+the current time.
+
+get_current_time() function:
+from datetime import datetime
+def get_current_time():
+"""Returns the current time as a string"""
+
+return datetime.now().strftime("%H:%M:%S")
+
+What time
+is it?
+
+LLM
+
+It’s 3:20pm.
+
+Andrew Ng
+
+Simple tool execution
+Tools
+get_current_time
+
+What time
+is it?
+
+LLM
+
+get_current_time
+
+time
+
+LLM
+
+It’s 3:20pm.
+
+15:20:45
+
+Tools
+get_current_time
+
+How much
+caffeine is
+in green
+tea?
+
+LLM
+
+Green tea
+typically contains
+25-50 mg of
+caffeine per cup…
+
+LLMs can choose tools when
+appropriate
+
+Andrew Ng
+
+Examples
+Prompt
+
+Tool
+
+Output
+
+Can you find some
+Italian restaurants near
+Mountain View, CA?
+
+web_search(query="restaurants
+near Mountain View, CA")
+
+Spaghetti City is an Italian
+restaurant in Mountain View…
+
+Show me customers
+who bought white
+sunglasses
+
+query_database(table=“sales”,
+product="sunglasses",
+color=”white")
+
+28 customers bought white
+sunglasses. Here they are…
+
+How much money will I
+have after 10 years if I
+deposit $500 at 5%
+interest?
+
+interest_calc(principal=500,
+interest_rate=5, years=10)
+
+$814.45
+
+OR
+eval("500 * (1 + 0.05) ** 10")
+
+Andrew Ng
+
+Multiple tools
+Tools
+make_
+appointment
+
+Tools
+
+check_
+calendar
+
+make_
+appointment
+
+delete_
+appointment
+
+Find a free slot
+on Thursday in
+my calendar
+and make an
+appointment
+with Alice.
+
+LLM
+
+check_
+calendar
+
+delete_
+appointment
+
+check_
+calendar
+Thursday, 3pm
+Thursday, 4pm
+Thursday, 6pm
+…
+
+times
+
+LLM
+
+make_
+appointment
+Meeting created
+successfully!
+
+output
+
+LLM
+
+Your appointment
+is set up with Alice
+at 3 PM Thursday.
+
+Andrew Ng
+
+Tool Use
+Creating a tool
+
+Your code as a tool
+
+Tools are just code that the LLM
+can request to be executed
+
+from datetime import datetime
+
+def get_current_time():
+"""Returns the current time as a string"""
+return datetime.now().strftime("%H:%M:%S")
+
+Andrew Ng
+
+Prompting an LLM to use tools
+system
+prompt
+
+You have access to a tool called
+get_current_time. To use it,
+return the following exactly:
+FUNCTION:
+get_current_time()
+
+from datetime import datetime
+
+def get_current_time():
+"""Returns the current time as a string"""
+return datetime.now().strftime("%H:%M:%S")
+
+Tools
+get_current_time
+
+What time
+is it?
+
+LLM
+
+if “FUNCTION” in output:
+
+FUNCTION:
+get_current_time()
+
+get_current_time
+
+08:00:00
+
+time,
+conversation
+history
+
+LLM
+
+It’s 8am.
+
+Andrew Ng
+
+Prompting an LLM to use tools
+system
+prompt
+
+You have access to a tool called
+get_current_time for a specific timezone.
+To use it, return the following exactly:
+FUNCTION:
+get_current_time(“timezone”)
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+def get_current_time(timezone):
+"""Returns current time for the given time zone """
+timezone = ZoneInfo(timezone)
+return datetime.now(timezone).strftime("%H:%M:%S")
+
+Tools
+get_current_time
+
+What time
+is it in New
+Zealand?
+
+LLM
+
+if “FUNCTION” in output:
+
+FUNCTION:
+get_current_time("Pacific/Auckland")
+
+get_current_time(
+“Pacific/Auckland”)
+
+04:00:00
+
+time,
+conversation
+history
+
+LLM
+
+It’s 4am.
+
+Andrew Ng
+
+Tool Use
+Tool syntax
+
+Defining tools syntax
+from datetime import datetime
+
+import aisuite as ai
+client = ai.Client()
+
+def get_current_time():
+
+response = client.chat.completions.create(
+model="openai:gpt-4o",
+messages=messages,
+tools=[get_current_time],
+max_turns=5
+)
+
+"""Returns the current time as a string"""
+return datetime.now().strftime("%H:%M:%S")
+
+The function get_current_time is
+automatically described to the LLM
+to enable it to decide when to use it.
+
+Andrew Ng
+
+Behind the scenes
+JSON Schema
+from datetime import datetime
+def get_current_time():
+
+tools = [{ "type": "function",
+"function": {"name" : "get_current_time",
+"description": "Returns the current
+time as a string",
+"parameters": {}
+
+"""Returns the current time as a string"""
+return datetime.now().strftime("%H:%M:%S")
+
+import aisuite as ai
+client = ai.Client()
+
+}
+}]
+
+the name and description get added
+automatically
+
+response = client.chat.completions.create(
+model="openai:gpt-4o",
+messages=messages,
+tools=[get_current_time],
+max_turns=5
+)
+
+Andrew Ng
+
+Behind the scenes (functions with parameters)
+JSON Schema
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+tools = [{ "type": "function",
+"function": {"name" : "get_current_time",
+"description": "Returns current time
+for the given timezone.",
+
+def get_current_time(timezone):
+"""Returns current time for the given time zone"""
+timezone = ZoneInfo(timezone)
+return datetime.now(timezone).strftime("%H:%M:%S")
+
+"parameters": {
+"timezone": {
+"type": "string",
+"description": "The IANA
+time zone string, e.g.,
+'America/New_York' or
+'Pacific/Auckland'."
+}
+}
+
+import aisuite as ai
+client = ai.Client()
+response = client.chat.completions.create(
+model="openai:gpt-4o",
+messages=messages,
+tools=[get_current_time],
+max_turns=5
+)
+
+}
+}]
+
+Andrew Ng
+
+Tool Use
+Code execution
+
+A simple calculator
+Tools
+
+Add 13.2 and 18.9
+
+What's the square
+root of 2?
+
+add
+
+subtract
+
+multiply
+
+divide
+
+LLM
+
+Make a new tool?
+
+add
+
+result
+
+LLM
+
+Sure! The answer
+is 32.1
+
+32.1
+
+Andrew Ng
+
+Alternative approach: Writing code
+system
+prompt
+
+Write code to solve the user’s
+query.
+Return your answer as python
+code delimited with
+<execute_python> and
+</execute_python> tags.
+
+What's the
+square root of 2?
+
+LLM
+<execute_python>
+import math
+print(math.sqrt(2))
+
+exec(output)
+
+output
+
+execute
+code
+1.4142135623730951.
+
+result
+
+LLM
+The square root of
+2 is approximately
+1.4142.
+
+</execute_python>
+
+Andrew Ng
+
+Reflection with external feedback
+Write code for
+task X
+
+LLM
+
+code V1
+
+execute
+code
+
+Write first
+draft
+def do_task(args):
+...
+
+SyntaxError:
+unterminated string
+literal (detected at
+line 1)
+
+code
+output,
+errors
+
+LLM
+
+def do_task_v2(args):
+...
+
+Reflect on code
+output or errors
+and write
+improved
+second draft
+
+Andrew Ng
+
+Secure code execution
+• Running outside of a sandbox can be risky
+
+• Sandboxes can help protect against
+catastrophic errors
+
+Andrew Ng
+
+Tool Use
+MCP
+
+Model Context Protocol (MCP)
+Apps
+
+Tools
+Slack
+
+App 1
+App 2
+App 3
+
+GDrive
+GitHub
+PostgreSQL
+
+Each app creates
+their own tools
+
+m×n
+Each app uses
+shared MCP server
+
+m+n
+
+Andrew Ng
+
+Using pre-built clients and servers
+Clients
+
+Servers
+
+Cursor
+
+Slack
+
+Google
+Drive
+
+Claude
+Desktop
+
+Many servers available,
+some developed by the
+service providers.
+
+GitHub
+Windsurf
+
+A
+
+Your App
+
+PostgreSQL
+
+S
+
+Your Server
+
+Andrew Ng
+
+Andrew Ng
+
+End of M3
+
+

@@ -1,0 +1,1110 @@
+Agentic AI
+M1: Introduction to agentic
+workflows
+
+Introduction to
+Agentic Workflows
+What is Agentic AI?
+
+Agentic AI
+Non-agentic workflow (zero-shot):
+
+Agentic workflow:
+
+Please type out an essay on topic X from
+start to finish in one go, without using
+backspace.
+
+Write an essay outline on topic X
+
+Start
+
+Do you need any web research?
+Write a first draft.
+Consider what parts need revision or more
+research.
+Revise your draft.
+….
+
+Finish
+
+Revise
+
+Thinking
+/research
+
+Agentic AI workflows
+An agentic AI workflow is a process where an LLM-based app
+executes multiple steps to complete a task.
+Essay-writing example:
+Write an essay outline on topic X
+
+LLM
+
+Do you need any web research?
+
+LLM
+
+Write a first draft.
+
+LLM
+
+Consider what parts need revision or more
+research.
+
+LLM
+
+Revise your draft.
+
+LLM
+
+web search
+
+request
+human review
+
+Andrew Ng
+
+Introduction to
+Agentic Workflows
+Degrees of Agenticness
+
+….
+Rather than arguing over which work to include or
+exclude as being a true agent, we can
+acknowledge that there are different degrees to
+which systems can be agentic.
+
+….
+
+Sequoia Ascent, March 2024
+
+X (twitter) post , June 2024
+Andrew Ng
+
+Degrees of autonomy
+Less autonomous
+Write an
+essay about
+black holes
+
+LLM
+
+More autonomous
+web
+search
+Write an
+essay about
+black holes
+
+web
+search
+
+web
+fetch
+
+Write web
+search queries
+
+Tools
+news
+
+LLM
+Search
+web
+
+LLM
+Write
+essay
+
+Tools
+
+arXiv
+
+web
+search
+
+web
+fetch
+
+pdf to
+text
+
+LLM
+Fetch 5
+best
+sources
+
+web
+fetch
+
+LLM
+Write
+essay
+draft
+
+LLM
+Reflect and
+improve
+draft
+Andrew Ng
+
+Degrees of “agenticness”
+Agentic AI can be less or more autonomous
+Less
+autonomous
+
+•
+•
+•
+
+All steps predetermined
+All tool use hard coded
+Autonomy is in text
+generation
+
+Highly
+autonomous
+
+Semiautonomous
+
+•
+•
+
+Agent can make
+some decisions,
+choose tools
+All tools predefined
+
+•
+•
+
+Agent makes many
+decisions
+autonomously
+Can create new tools
+on the fly
+
+Andrew Ng
+
+Introduction to
+Agentic Workflows
+Benefits of agentic AI
+
+Coding benchmark (HumanEval)
+
+GPT-4
+
+Nonagentic
+(67%)
+
+40%
+
+50%
+
+60%
+
+La
+Ag ng
+Tr en ua
+ee t g
+e
+Se
+ac
+h
+
+Re
+fle
+La xio
+Se ng n
+LD
+Agarc uag
+B+
+en h e
+Ag
+Re
+tC
+fle
+en
+od
+xio
+tT
+er
+re
+n
+e
+
+Nonagentic
+(48%)
+
+C
+o
+M deT
+e
+AN taG
+PL PT
+
+GPT-3.5
+
+In
+te
+r
+AN ve
+PL nor
+
+Non-agentic
+
+Non-agentic
+Reflection
+Tool Use
+Planning
+Multiagent
+
+Agentic systems
+70%
+
+80%
+
+90%
+
+100%
+
+Andrew Ng
+
+Parallelization for speed
+3 parallel
+searches
+LLM
+
+web
+search
+Fetch
+top 3
+results
+
+Write an
+essay about
+black holes
+
+LLM
+
+LLM
+
+web
+search
+
+web
+search
+
+9 parallel web
+page downloads
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+Write an
+essay
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+Andrew Ng
+
+Modular: Add/swap out components
+3 parallel
+searches
+LLM
+
+web
+new
+search
+web
+Fetch
+top 3
+results
+
+Write an
+essay about
+black holes
+
+LLM
+
+LLM
+
+web
+news
+search
+
+web
+search
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+LLM
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+Write an
+essay
+
+LLM
+
+web
+fetch
+
+LLM
+
+web
+fetch
+
+Andrew Ng
+
+Key benefits of agentic workflows
+•
+
+Much better performance
+
+•
+
+Faster than humans because of
+parallelization
+
+•
+
+Modular: can add or update tools, swap out
+models
+Andrew Ng
+
+Introduction to
+Agentic Workflows
+Agentic AI applications
+
+Example: Invoice processing workflow
+Steps:
+
+4 required fields:
+Biller
+Biller address
+Amount due
+Due date
+
+1.
+
+Identify required fields
+
+2.
+
+Record in database
+
+Tools
+update
+database
+
+PDF to text
+
+LLM
+
+update
+database
+
+Record
+created!
+
+Andrew Ng
+
+Example: Responding to customer email
+From: Susan Jones
+Subject: Wrong item
+shipped
+
+Steps:
+
+I ordered a blue KitchenPro
+blender (Order #8847) but
+received a red toaster
+instead.
+I need the blender for my
+daughter's birthday party
+this weekend. Can you
+help?
+Susan
+
+1.
+
+Extract key information
+
+2.
+
+Find relevant customer records
+
+3.
+
+Draft response for human review
+Tools
+
+Tools
+
+orders
+database query
+
+request
+review
+
+LLM
+Verify order
+details
+
+orders
+database query
+
+LLM
+
+request
+review
+
+Draft
+response,
+request
+review
+Andrew Ng
+
+More challenging: Customer service agent
+Do you have any black
+jeans or blue jeans?
+
+I’d like to return the
+beach towel I bought
+
+1. Check inventory for black jeans
+2. Check inventory for blue jeans
+3. Respond to customer
+Required steps
+not known ahead
+of time
+
+1. Verify customer purchase
+2. Check return policies
+3. If return allowed = “yes”, then:
+a. Issue return packing slip
+b. Set database record to “return pending”
+
+Andrew Ng
+
+Difficult: Visual computer use
+ChatGPT Agent Mode
+(OpenAI)
+
+Andrew Ng
+
+What tasks is agentic AI suited to?
+Harder
+
+Easier
+
+Clear, step-by-step process
+
+Steps not known ahead of time
+
+Standard procedures to follow
+
+Plan/solve as you go
+
+Text assets only
+
+Multimodal (sound, vision)
+
+Andrew Ng
+
+Introduction to
+Agentic Workflows
+Task decomposition:
+Identifying the steps in
+a workflow
+
+Example: Writing an Essay
+Write an essay on topic X
+
+LLM
+
+1.
+
+Write an essay outline on topic X
+
+LLM
+
+2.
+
+Search web
+
+LLM
+
+3.
+
+Write the essay Write a first draft
+
+LLM
+
+4.
+
+Consider what parts need
+revision
+
+LLM
+
+5.
+
+Revise your draft
+
+LLM
+
+•
+•
+
+Surface level
+Covers obvious
+facts only
+
+web search
+
+•
+
+Still not good
+enough
+
+Andrew Ng
+
+Recap: Breaking down essay writing into steps
+Direct generation:
+1.
+
+Write an essay on
+topic X
+
+Not good enough…
+
+3-step workflow:
+
+5-step workflow:
+
+1.
+
+Write an essay outline
+on topic X
+
+1.
+
+Write an essay outline
+on topic X
+
+2.
+
+Search web
+
+2.
+
+Search web
+
+3.
+
+Write the essay
+
+3.
+
+Write the first draft
+
+4.
+
+Consider what parts
+need revision
+
+5.
+
+Revise your draft
+
+Still not good
+enough…
+
+Andrew Ng
+
+Example: Responding to customer email
+From: sjones9@email.com
+Subject: Wrong item shipped
+Hi, I ordered a blue KitchenPro
+blender (Order #8847) but
+received a red toaster instead.
+
+1. Extract key information
+
+LLM
+
+2. Find relevant customer
+records
+
+LLM
+
+orders database
+query
+
+3. Write and send response
+
+LLM
+
+send email
+
+I need the blender for my
+daughter's birthday party this
+weekend. Can you help?
+Susan Jones
+Andrew Ng
+
+Example: Extracting information from invoice
+1. Find required information
+
+LLM
+
+2. Create a new database
+entry and save
+
+LLM
+
+update
+database
+
+Andrew Ng
+
+What building blocks do you have?
+Building block
+
+Examples
+
+Use cases
+
+Models
+
+LLMs
+
+Text generation, tool use,
+information extraction
+
+Other AI models
+
+PDF-to-text, text-to-speech,
+image analysis
+
+API
+
+Web search, get real-time data,
+send email, check calendar,….
+
+Information retrieval
+
+Databases, Retrieval Augmented
+Generation (RAG)
+
+Code execution
+
+Basic calculator, data analysis
+
+Tools
+
+Andrew Ng
+
+Tips for task decomposition
+Example: Responding to email
+
+Questions to ask:
+
+1. Extract key
+information
+
+•
+
+Can LLM, tool, or both
+complete each step?
+
+•
+
+If “no”, consider
+breaking down into
+further steps, or adding
+human-in-the-loop
+
+LLM
+
+2. Find relevant
+customer records
+
+LLM
+
+orders database
+query
+
+3. Write and send
+response
+
+LLM
+
+send email
+
+Andrew Ng
+
+Introduction to
+Agentic Workflows
+Evaluating Agentic AI
+(evals)
+
+Look for low-quality outputs
+From: sjones9@email.com
+Subject: Wrong item shipped
+Hi, I ordered a blue KitchenPro
+blender (Order #8847) but
+received a red toaster instead.
+I need the blender for my
+daughter's birthday party this
+weekend. Can you help?
+Susan Jones
+
+1. Extract key information
+
+LLM
+
+2. Find relevant customer
+records
+
+LLM
+
+orders database
+query
+
+3. Write and send response
+
+LLM
+
+send email
+
+“I’m glad you shopped with us – we’re much
+better than our competitor CompCo!”
+“Sure, we’ll issue a refund. Unlike RivalCo, we
+make returns easy.”
+Andrew Ng
+
+Add an evaluation to track the error
+Customer
+inquiry
+
+We’re better
+than CompCo…
+
+if (competitor in response):
+num_competitor_mentions += 1
+
+LLM response
+
+List of competitors:
+CompCo
+RivalCo
+The Other Co
+….
+
+Objective error:
+Use code to check for occurrances
+
+Andrew Ng
+
+Using LLM as a judge
+Tools
+
+Tools
+
+web
+search
+
+web
+fetch
+
+web
+search
+
+LLM
+
+User query
+
+LLM
+
+web
+fetch
+
+Assign the following
+essay a quality score
+between 1 and 5, where
+5 is the best: {essay}
+4
+
+LLM
+Write
+essay
+draft
+
+Fetch 5
+best
+sources
+
+Search
+web
+
+LLM
+
+PDF to
+text
+
+Example prompt
+
+LLM-assigned score
+
+Black holes
+
+3
+
+Robotic harvesting
+
+4
+
+Andrew Ng
+
+Evaluating Agentic AI
+•
+
+Can evaluate using code (objective evals), or LLM-asjudge (subjective evals)
+
+•
+
+Two types of evals: End-to-end and component-level
+
+•
+
+Examine traces to perform error analysis
+
+•
+
+Much more on evals and error analysis in Module 4!
+Andrew Ng
+
+Introduction to
+Agentic Workflows
+Agentic design patterns
+
+Agentic Design Patterns
+1. Reflection
+2. Tool use
+3. Planning
+4. Multi-agent collaboration
+
+Andrew Ng
+
+Reflection
+
+Here’s code intended for {task}:
+def do_task (x):
+...
+
+Please write code for {task}
+
+Check the code carefully for correctness, style and efficiency,
+and give constructive criticism for how to improve it.
+
+def do_task(x): ...
+There’s a bug on line 5. Fix it by …
+def do_task_v2(x):
+It failed Unit Test 3. Try changing …
+def do_task_v3(x):
+
+Coder
+Agent
+(LLM)
+
+Reflection
+
+Here’s code intended for {task}:
+def do_task (x):
+...
+
+Please write code for {task}
+
+Check the code carefully for correctness, style and efficiency,
+and give constructive criticism for how to improve it.
+
+def do_task(x): ...
+There’s a bug on line 5. Fix it by …
+def do_task_v2(x):
+It failed Unit Test 3. Try changing …
+def do_task_v3(x):
+
+Coder
+Agent
+(LLM)
+
+Critic
+Agent
+(LLM)
+
+Tool use
+Web search tool
+
+Code execution tool
+
+principal = 100
+interest_rate = 0.07
+years = 12
+value = principal*(1 + interest_rate)**years
+
+Analysis
+• Code Execution
+• Wolfram Alpha
+• Bearly Code Interpreter
+
+Information gathering
+• Web search
+• Wikipedia
+• Database
+access
+
+Productivity
+• Email
+• Calendar
+• Messaging
+
+Images
+• Image generation
+• Image captioning
+• OCR
+
+Planning
+Request: Please generate an image where a girl is reading a book, and her pose is the same
+as the boy in the image example.jpg, then please describe the new image with your voice.
+“A girl is sitting
+on a bed
+reading a
+book.”
+example.jpg
+Pose Determination
+
+openpose model
+
+Pose-to-Image
+
+Image-to-text
+
+Text-to-Speech
+
+google/vit model
+
+vit-gpt2 modle
+
+fastspeech model
+
+[Example adapted from “HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face”, Shen et al. (2023)]
+
+Multi-agentic workflows
+
+Multiagent Debate
+Task
+
+Single agent
+
+Multi-agent
+
+Biographies
+
+66.0%
+
+73.8%
+
+MMLU
+
+63.9%
+
+71.1%
+
+Chess move
+
+29.3%
+
+45.2%
+
+[From “Improving Factuality and Reasoning in Language
+Models through Multiagent Debate”, Du et al., 2023]
+
+End of M1
+
+

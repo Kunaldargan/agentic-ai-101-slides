@@ -1,0 +1,2305 @@
+AI Agents 101: An Introduction
+to Agents
+and Examples of How to Build Them
+
+Tim Miller, PhD
+Cloud and AI Solutions Engineer
+
+
+
+
+BRKETI-1008
+    Cisco Webex App
+
+    Questions?
+    Use Cisco Webex App to chat
+    with the speaker after the session
+
+
+    How
+      1       Find this session in the Cisco Live Mobile App
+
+      2       Click “Join the Discussion”
+
+      3       Install the Webex App or go directly to the Webex space
+
+      4       Enter messages/questions in the Webex space
+                                                                                Enter your personal notes here
+
+
+
+
+    Webex spaces will be moderated by the speaker until June 13, 2025.
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.      BRKETI-1008                                    2
+
+-
+    Agenda                                                     01          Introduction
+
+
+                                                               02          A Brief Look at Agents
+
+
+                                                               03          Agentic Technologies
+
+
+                                                               04          Agentic Patterns
+
+
+                                                               05          Summary and Outlook
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.        BRKETI-1008                     3
+
+-
+    Topics Covered in Other Sessions
+    • Python Language Fundamentals
+        • LTRCRT-3100 - Building Python Applications for DevNet Professional and Expert Candidates
+        • DEVNET-2160 – Natural Language Processing (NLP) using Python
+
+
+    • Large Language Model architecture and training
+        • BRKETI-1005 - The GenAI Journey: From Machine Learning to the Agentic Internet
+        • BRKXAR-2019 - Mastering Generative AI: How Cisco is Empowering the Future with LLMs
+
+
+    • Broader Implications of Agentic AI applications
+        • BRKNWT-2506 - Everything you always wanted to know about AI Agents but were afraid to ask
+        • BRKETI-2411 - Connecting Your Data to LLMs: Identity, Functions and Agents are all you Need
+
+
+    • Multi-Agent Interoperability
+        • BRKETI-1009 - The Internet of Agents: Building an Open and Interoperable Agentic AI Ecosystem
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                4
+
+-
+A Brief Look at Agents
+           What is an AI agent?
+
+
+                                                                             What is Agentic AI?
+
+
+           Are AI Assistants Agents?
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                  6
+
+-
+    Characteristics an Agentic AI application
+
+
+
+
+                                         Conversational                  Generative AI            Autonomous
+                                                                            LLMs
+
+
+
+
+                                                               Specialized                     Self
+                                                                                           Improvement
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                 BRKETI-1008                       7
+
+-
+    Challenges of Agentic AI applications
+
+
+
+
+                                      Safety and Trust                     Bias, Copyright             Governance
+                                                                        Intellectual Property            Ethics
+
+
+
+
+                                                               Hallucinations                 Data Security
+                                                                Relevancy                       Privacy
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                    BRKETI-1008                         8
+
+-
+     Degrees of Autonomy
+
+
+
+
+    https://blog.langchain.dev/what-is-a-cognitive-architecture/
+
+
+
+                                                                           https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+
+
+     © 2025 Cisco and/or its affiliates. All rights reserved.      BRKETI-1008                                                             9
+
+-
+                                                                                                   https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+
+                                                  Rule-based   All systems and processes are rule-based and script-based. They are reactive
+                       Level 1
+                                                  automation   with predetermined actions.
+
+
+
+
+                                                                                                                                     Decision
+                          Instructions                            Input                    Decipher
+                                                                                                                                      Tree
+
+
+
+
+                                                                                          Voice
+                                                                                        Recognition
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                         BRKETI-1008                                                          10
+
+-
+                                                                                                     https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+
+                                                  ML-assisted   ML-based agents assist with specific tasks, which are deterministic. Systems
+                       Level 2
+                                                  automation    exhibit constrained decision-making.
+
+
+
+
+                                                                                                                                       Decision
+                          Instructions                             Input                     Decipher
+                                                                                                                                        Tree
+
+
+
+
+                                                                                            ML Model
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                           BRKETI-1008                                                          12
+
+-
+                                                                                                       https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+
+                                                  ML-assisted   ML-based agents assist with specific tasks, which are deterministic. Systems
+                       Level 2+
+                                                  automation    exhibit constrained decision-making.
+
+
+
+
+                                                                                           Assistant
+                                  Input                          Context                                                                  Output
+                                                                                          Architecture
+
+
+
+
+                                                                Knowledge                        LLM
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                           BRKETI-1008                                                            15
+
+-
+                                                                                                   https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+
+                                                  Partial      LLM-based agents provide autonomous planning for well-defined use cases.
+                       Level 3
+                                                  automation   Agents create and execute plans.
+
+
+
+
+                                                                                  Knowledge
+
+
+
+
+                                                 Prompt                                                                                            Results
+
+                                                                                                                   LLM
+
+
+
+
+                                                                     Planning
+    © 2025 Cisco and/or its affiliates. All rights reserved.                         BRKETI-1008                                                          16
+
+-
+                                                                                                   https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+
+                                                  Partial      LLM-based agents provide autonomous planning for well-defined use cases.
+                       Level 3+
+                                                  automation   Agents create and execute plans.
+
+
+
+
+                                                                                  Knowledge
+
+
+
+
+                                                 Prompt                                                                                            Results
+
+                                                                                                                   LLM
+
+
+
+                                                                                                                   Generally, tools available for use:
+                                                                                                                   • Limited, fixed set of specific tools
+                                                                                                                   • Read only access to additional context
+                                                                     Planning                         Tools
+    © 2025 Cisco and/or its affiliates. All rights reserved.                         BRKETI-1008                                                          17
+
+-
+      Essay Writer
+                                                                            Internet
+
+                                                                                                            Research
+                                                                                                             Critique
+
+
+
+
+                                 Start                           Planner   Researcher            Generate
+
+
+
+
+                                                                                                             Reflect
+
+
+
+
+                                                                                                   End
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+
+      © 2025 Cisco and/or its affiliates. All rights reserved.                     BRKETI-1008                          18
+
+-
+                                                                                                   https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+
+                                                  High         AI agents operate mostly autonomously and have access to sensors to make
+                       Level 4
+                                                  automation   observations. They learn from experience and generalize based on context.
+
+
+
+
+                                                                                   Knowledge                     Memory
+
+
+
+
+                                                 Prompt                                                                                            Results
+
+                                                                                                                   LLM
+
+
+
+                                                                                                                          Human in the Loop (HITL) approvals
+                                                                                                                          at one or more points to ensure safety
+                                                                                                                          and reliable operations
+                                                                     Planning                         Tools
+    © 2025 Cisco and/or its affiliates. All rights reserved.                         BRKETI-1008                                                          19
+
+-
+    Essay Writer with Memory
+
+
+                                                                                                                                            Research
+                                                                                                                                             Critique
+                                                                            Summary
+                                                                             History
+
+                                                                            Prompt         Start     Planner      Researcher   Generate
+
+
+
+
+                                                               Summary                                                                       Reflect
+                                                                History
+
+
+
+                                                                            Prompt                             Response          End
+
+                                                                           Response
+                                                               Summarize
+                                                                            Prompt
+                                                                           Response
+                                                                            Prompt
+                                                                           Response
+                                                                            Prompt
+                                                                           Response
+                                                                                                                               Human in the Loop (HITL) approvals
+                                                                                                                               at one or more points to ensure safety
+                                                                                                                               and reliable operations
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                           BRKETI-1008                                                          20
+
+-
+                                                                                                                https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+                                                             Agents operate fully autonomously without human intervention, exhibit
+                                                  Fully
+                       Level 5                               original thinking, and embody personality and emotion. They solve
+                                                  autonomous
+                                                             problems not envisioned during initial training.
+
+
+
+
+                                                               NX-OS Agent                                                           IOS-XE Agent
+
+                                             Prompt                          Results                                     Prompt                         Results
+
+                                                                     LLM                                                                     LLM
+
+
+
+
+                                                                                                IOS-XR Agent
+
+                                                                                       Prompt                     Results
+
+                                                                                                         LLM
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                                      BRKETI-1008                                                          21
+
+-
+                                                                                                     https://outshift.cisco.com/blog/agentic-AI-intelligence-for-enterprise-use
+
+    Degrees of Autonomy
+
+                                                  Rule-based    All systems and processes are rule-based and script-based. They are reactive
+                       Level 1
+                                                  automation    with predetermined actions.
+
+
+                                                  ML-assisted   ML-based agents assist with specific tasks, which are deterministic. Systems
+                       Level 2
+                                                  automation    exhibit constrained decision-making.
+
+
+                                                  Partial       LLM-based agents provide autonomous planning for well-defined use cases.
+                       Level 3
+                                                  automation    Agents create and execute plans.
+
+
+                                                  High          AI agents operate mostly autonomously and have access to sensors to make
+                       Level 4
+                                                  automation    observations. They learn from experience and generalize based on context.
+
+
+                                                  Fully      Agents operate fully autonomously without human intervention, exhibit
+                       Level 5                    autonomous original thinking, and embody personality and emotion. They solve
+                                                             problems not envisioned during initial training.
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                           BRKETI-1008                                                          22
+
+-
+Agentic Technologies
+                                                                             • Large Language Models
+
+
+
+
+    Agentic Technologies
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                             24
+
+-
+    Simply Chat Application with RAG
+    Core value comes from external model provider
+
+
+
+
+                                                                                    Assistant
+                                        Input                   Context                           Output
+                                                                                   Architecture
+
+
+
+
+                                                               Knowledge                 LLM
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.               BRKETI-1008                     25
+
+-
+    Common LLMs                                                                             Mixture of Experts (MoE): Technique that partitions the
+                                                                                               model into “experts” with corresponding smaller
+                                                                                               parameter spaces in order to speed inferencing.
+
+
+
+
+                  OpenAI                                       Anthropic                         Google                           Meta
+
+
+                                                                                           Large context                 Large parameter
+              Reasoning                                        Multimodal
+                                                                                             windows                         counts
+
+
+                                                                            Hugging Face
+    © 2025 Cisco and/or its affiliates. All rights reserved.                 BRKETI-1008                                               26
+
+-
+    Different Models for Different Tasks
+
+
+                                                                                              Summarization
+                                                                          Knowledge
+
+
+
+
+                                                Prompt                                                              Results
+
+                                                                                                  LLM
+
+
+
+                          Complex                                                                             Domain Specific
+                         Reasoning                                                                               Training
+                                                               Planning                   Tools
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                BRKETI-1008                                   27
+
+-
+    Large Language Models
+    General Characteristics of Importance
+
+
+
+
+                                    Modality                                                             Benchmarks
+
+
+
+
+                               Architecture                                                              Model Size
+                                                               Supported                   Suitability
+                                                               Use Cases                    for Use
+
+
+                         Training Data Set                                                               Reasoning
+
+
+
+                                                                           Model Card
+                                Fine Tuning                                                              Safety Data
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                 BRKETI-1008                               28
+
+-
+    Example Model Card
+    https://huggingface.co/google-bert/bert-base-uncased
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   29
+
+-
+    Large Language Models                                                           Cisco Principles for Responsible AI
+    General Characteristics of Importance
+
+
+
+
+                                    Modality                   Specific, Targeted                 Benchmarks
+                                                                  Use Cases
+
+
+
+                               Architecture                                                       Model Size
+                                                                   Evaluation
+                                                                    Testing
+
+
+                         Training Data Set                                                         Reasoning
+                                                                     Costs
+
+                                                                  Model Card
+                                Fine Tuning                      Proof of Concept                 Safety Data
+                                                                     Testing
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.         BRKETI-1008                                30
+
+-
+                                                                             • Large Language Models
+                                                                             • Prompt Engineering
+
+
+
+    Agentic Technologies
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                             31
+
+-
+    Prompt Engineering
+    Improving model output with better input context
+
+
+
+
+     Predicting the next best
+      word based on the set
+        of words provided,
+      including identifying if
+     the next best word is to
+       stop (BRKETI-1005)
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   32
+
+-
+    Prompt Engineering
+    Best practice framework for prompting
+
+
+
+
+                      Instructions                                    Context                                  Input Data               Output Indicator
+
+      Specific directions or tasks                              External information to                    Content from users or          Secondary set of
+         given to the model                                    steer the model to better                 other apps to be analyzed   instructions that inform the
+                                                                       responses                         based on Instructions and      model of the desired
+                                                                                                                  Context                  output structure
+
+
+        Application developer                                   Context can come from                       Chat, images, etc.          JSON, CSV, YAML or
+      builds these instructions as                             local data services (RAG)                                             structured text (e.g. form)
+        part of the app design                                 or more dynamic sources
+                                                                      (REST APIs)
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                               BRKETI-1008                                               33
+
+-
+    Prompt Engineering
+    Foundational Models with Unconstrained Prompting
+
+
+
+
+      What does “my shoulder
+       is all stove up” mean?
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   34
+
+-
+    Prompt Engineering
+    Improved response with better instructions
+
+
+
+
+     You are a medical doctor
+    specializing in orthopedics,
+       with expertise in the
+              shoulder.
+
+    What does “my shoulder is
+      all stove up” mean?
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   35
+
+-
+     Prompt Engineering
+     The wrong instructions have dire consequences
+
+
+
+
+     You are a rocket scientist
+     working for SpaceX that
+    specializes in rocket engine
+              design.
+
+     You can't stand biology or
+    any other life sciences and
+    have focused on aerospace
+    engineering your whole life.
+
+    What does “my shoulder is
+      all stove up” mean?
+
+
+
+
+     © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   36
+
+-
+    Prompt Engineering
+    Concept of roles within the models and agentic frameworks
+
+
+
+        Role                               Purpose                                            Example
+
+                                           Application developer provides a set of
+                                           instructions to the model to help guide the        You are a medical doctor specializing in
+        System
+                                           model in more intelligently responding to          orthopedics, with expertise in the shoulder.
+                                           user input.
+                                           Context generated from invoking external
+                                                                                              Hospital EMR system physician notes
+        Tool                               tools to be submitted to model with
+                                                                                              search results for “stove up”
+                                           System and User content.
+
+        User                               Free form input from a user.                       What does “my shoulder is all stove up” mean?
+
+
+                                           The response returned from the model,
+        Assistant                                                                             As an orthopedic specialist, …
+                                           typically in the form of text.
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                    BRKETI-1008                                          37
+
+-
+                                                                              That's such a great question, kids!
+
+    Prompting an LLM Natively                                                 So, you know how we can see lots of different colors around
+                                                                              us, like red, green, and yellow? Well, when sunlight comes
+    Ollama Python SDK                                                         from the sun, it has all those colors mixed together. But
+                                                                              when that sunlight travels through the air in our atmosphere,
+      #!/usr/bin/env python3                                                  something cool happens.
+
+      from ollama import chat                                                 The tiny particles in the air, like tiny bits of gas and
+      from ollama import ChatResponse                                         dust, start to bounce off the light and scatter it around.
+                                                                              And guess what? They like to bounce blue light more than any
+      # Create a prompt for a list of messages                                other color!
+      message = [
+          {                                                                   So, when we look up at the sky, we see mostly the blue light
+              'role': 'system',                                               that's been scattered all around us by those tiny particles.
+              'content': You are a teacher of 5 year old children.’,          That's why the sky looks blue! It's like the whole sky is
+          },                                                                  painted with a big blue brush.
+          {
+              'role': 'user',                                                 But here's a fun fact: sometimes, during sunrise and sunset,
+              'content': 'Why is the sky blue?',                              the light has to travel through more of the atmosphere, which
+          },                                                                  makes it bounce off even more. That's when we see some really
+      ]                                                                       beautiful pinks, oranges, and purples in the sky!
+
+      # Prompt the model                                                          {
+      response: ChatResponse = chat(model='llama3.2', messages=message)               model='llama3.2’,
+                                                                                      created_at='2025-06-05T18:35:13.846599Z’,
+      # Extract the resource                                                          done=True.
+      print(response.message.content)                                                 done_reason='stop’,
+                                                                                      total_duration=4872499541,
+                                                                                      load_duration=749759291,
+                                                                                      prompt_eval_count=42,
+                                                                                      prompt_eval_duration=261191750,
+                                                                                      eval_count=211,
+                                                                                      eval_duration=3860574500,
+                                                                                  }
+    © 2025 Cisco and/or its affiliates. All rights reserved.    BRKETI-1008
+
+-
+    Prompting an LLM Natively
+    OpenAI Python SDK                                                         That's a great question! The sky appears blue because of the
+                                                                              way sunlight is scattered in the Earth's atmosphere. When
+                                                                              sunlight reaches the Earth's atmosphere, it gets scattered in
+      #!/usr/bin/env python3
+                                                                              all directions by the gases and particles in the air. Blue
+      from dotenv import load_dotenv                                          light is scattered more than other colors because it travels
+      load_dotenv()                                                           as shorter, smaller waves. This is why we see the sky as blue
+                                                                              during the day!
+      import os
+      from openai import OpenAI
+      from openai.types.chat.chat_completion import ChatCompletion
+      client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+
+      # Create a prompt for a list of messages
+      message = [
+          {                                                                   created=1749153926,
+              'role': 'system',                                               model='gpt-3.5-turbo-0125',
+              'content': 'You are a teacher of 5 year old children.'          object='chat.completion',
+          },                                                                  service_tier='default',
+          {                                                                   system_fingerprint=None,
+              'role': 'user',                                                 usage=CompletionUsage(
+              'content': 'Why is the sky blue?',                                  completion_tokens=83, prompt_tokens=28, total_tokens=111,
+          },                                                                      completion_tokens_details=CompletionTokensDetails(
+      ]                                                                               accepted_prediction_tokens=0, audio_tokens=0,
+                                                                                      reasoning_tokens=0,rejected_prediction_tokens=0
+      completion: ChatCompletion = client.chat.completions.create(                ),
+        model="gpt-3.5-turbo", messages=message                                   prompt_tokens_details=PromptTokensDetails(
+      )                                                                               audio_tokens=0, cached_tokens=0
+                                                                                  )
+      print(completion.choices[0].message.content)                            )
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.    BRKETI-1008                                                 39
+
+-
+                                                                             • Large Language Models
+                                                                             • Prompt Engineering
+                                                                             • Frameworks
+
+    Agentic Technologies
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                             40
+
+-
+    (Agentic) Frameworks
+    What value does another abstraction layer bring?
+
+
+
+
+                                 Standardization of            Standardized constructs,     Growing but varying
+                                  interface to LLM             orchestration, support for    support for multi-
+                                       models                      design patterns           agent capabilities
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.             BRKETI-1008                          41
+
+-
+    (Agentic) Frameworks
+    What value does another abstraction layer bring?
+
+                                                                                     State
+             Just like a human working a task, an agent must
+             handle a common set of entities regardless of
+             the specific nature of the task.
+                                                                             Tasks
+
+
+
+
+                                                                       Workflow
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008            42
+
+-
+    (Agentic) Frameworks
+    What value does another abstraction layer bring?
+
+
+
+             Just like a human working a task, an agent must
+             handle a common set of entities regardless of
+             the specific nature of the task.
+
+
+                                                                             OpenAI o3
+             As each task could reference a different AI
+             model, model abstractions and broad model
+             support is essential.
+                                                                             Anthropic
+                                                                              Claude
+
+
+
+                                                                              Google
+                                                                              Gemini
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008        43
+
+-
+    (Agentic) Frameworks
+    What value does another abstraction layer bring?
+
+
+
+             Just like a human working a task, an agent must
+             handle a common set of entities regardless of
+             the specific nature of the task.
+
+
+
+             As each task could reference a different AI
+             model, model abstractions and broad model
+             support is essential.
+
+
+
+             Agentic patterns vary and provide optimized
+             outcomes for specific use cases.
+
+
+
+                                                                             ReACT
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008           44
+
+-
+    (Agentic) Frameworks
+    Why value does another abstraction layer bring?
+
+                                                                                                 State
+             Just like a human working a task, an agent must
+             handle a common set of entities regardless of
+             the specific nature of the task.
+                                                                             Tasks
+
+                                                                                             OpenAI o3
+             As each task could reference a different AI
+             model, model abstractions and broad model
+             support is essential.
+                                                                                             Anthropic
+                                                                       Workflow
+                                                                                              Claude
+             Agentic patterns vary and provide optimized
+             outcomes for specific use cases.
+                                                                                              Google
+                                                                                              Gemini
+             As levels of autonomy vary, support for “human
+             in the loop” feedback and approvals essential.                          ReACT
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                        45
+
+-
+                                                                                                                                AIHUB-2170
+    Currently Available Frameworks
+    A “brief” overview
+
+
+
+
+                                                                                                          Intercom           Promptflow
+
+
+
+
+                        Autogen                                Semantic Kernel          Agents SDK                     LangGraph
+                           (Microsoft)                             (Microsoft)                 (OpenAI)                 (LangChain)
+
+
+
+
+                                                                                                                     … and many more
+    © 2025 Cisco and/or its affiliates. All rights reserved.                     BRKETI-1008                                          46
+
+-
+    Prompting an LLM with LangGraph
+    Ollama Python SDK
+
+      #!/usr/bin/env python3
+
+      from typing import Annotated
+
+      from langchain.chat_models import init_chat_model
+      from typing_extensions import TypedDict
+                                                                        message = [
+                                                                            {
+      from langgraph.graph import StateGraph, START, END
+                                                                                'role': 'system',
+      from langgraph.graph.message import add_messages
+                                                                                'content': 'You are a teacher of 5 year old children.'
+                                                                            },
+                                                                            {
+      class State(TypedDict):
+                                                                                'role': 'user',
+          messages: Annotated[list, add_messages]
+                                                                                'content': 'Why is the sky blue?',
+                                                                            },
+      def chatbot(state: State):
+                                                                        ]
+          return {"messages": [llm.invoke(state["messages"])]}
+                                                                        events = list(graph.stream({"messages": message}))
+      # Build the graph
+                                                                        response = events[0]['chatbot']['messages'][0]
+      graph_builder = StateGraph(State)
+      llm = init_chat_model("ollama:llama3.2")
+                                                                        print(response.content)
+      graph_builder.add_node("chatbot", chatbot)
+
+      graph_builder.add_edge(START, "chatbot")
+      graph_builder.add_edge("chatbot", END)
+
+      graph = graph_builder.compile()
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.     BRKETI-1008                                             47
+
+-
+    Prompting an LLM with LangGraph                                                  response_metadata={
+                                                                                          'model': 'llama3.2',
+                                                                                          'created_at': '2025-06-05T20:49:21.753787Z',
+    OpenAI Python SDK                                                                     'done': True,
+                                                                                          'done_reason': 'stop',
+     #!/usr/bin/env python3                                                               'total_duration': 4119404791,
+                                                                                          'load_duration': 36446583,
+     from typing import Annotated                                                         'prompt_eval_count': 42,
+                                                                                          'prompt_eval_duration': 106174625,
+     from langchain.chat_models import init_chat_model                                    'eval_count': 216,
+     from typing_extensions import TypedDict                                              'eval_duration': 3975758458,
+                                                                       message = [
+     That's such a great question, little friends!                                        'model_name': 'llama3.2’
+                                                                           {
+     from langgraph.graph import StateGraph, START, END                              } 'system',
+                                                                               'role':
+     fromyou
+     So,   langgraph.graph.message  import
+              know how we can see lots      add_messages
+                                        of different  colors around us, like red
+                                                                               'content':and
+                                                                                  apples    'You are a teacher of 5 year old children.'
+     green grass? Well, when sunlight comes from the sun, it has all those }, colorsusage_metadata={
+                                                                                       mixed
+     together.                                                             {              'input_tokens': 42,
+     class State(TypedDict):                                                              'output_tokens': 216,
+                                                                               'role': 'user',
+     Whenmessages:  Annotated[list,
+           that sunlight             add_messages]
+                          travels through  the air in our atmosphere, something'content':
+                                                                                 cool happens.
+                                                                                          'total_tokens':
+                                                                                            'Why is the sky258
+                                                                                                             blue?',
+     The shorter, blue wavelengths of light are scattered more than any }, other color.
+                                                                                     }    That
+     def chatbot(state:
+     means                State):
+            they bounce off  the tiny molecules of gases in the air, like  nitrogen and
+                                                                       ]
+         return
+     oxygen.     {"messages":  [llm.invoke(state["messages"])]}
+                                                                       events = list(graph.stream({"messages": message}))
+     # Build
+     So, whenthe  graphup at the sky, what do we see? We see mostly that blue light! It's
+               we look                                                 response = events[0]['chatbot']['messages'][0]
+     graph_builder
+     like the whole=skyStateGraph(State)
+                          is painted with a big blue brush!
+     llm = init_chat_model("ollama:llama3.2")
+                                                                       print(response.content)
+     But, did you know that sometimes the sky can look more gray or cloudy? That's because
+     graph_builder.add_node("chatbot",
+     there are lots of tiny particles in  chatbot)
+                                            the air, like dust and water vapor, that scatter
+     the light too. And when all those wavelengths get scattered, it makes the light appear
+     graph_builder.add_edge(START, "chatbot")
+     white or gray.
+     graph_builder.add_edge("chatbot", END)
+      Isn't science amazing?
+      graph = graph_builder.compile()
+      Now, who wants to draw a picture of a blue sky with some fluffy white clouds?
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.      BRKETI-1008                                             48
+
+-
+                                                                             • Large Language Models
+                                                                             • Prompt Engineering
+                                                                             • Frameworks
+                                                                             • Retrieval Augmented Generation
+    Agentic Technologies
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                      49
+
+-
+    Retrieval Augmented Generation (RAG)
+    Relevant context on a larger, more efficient scale
+
+
+
+
+                                                               Augmented
+
+                                                                                                      Assistant
+                                            Input               Context                                                          Output
+                                                                                                     Architecture
+
+
+
+
+                                                               Knowledge   Retrieval                    LLM
+                                                                                                                    Generation
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                           BRKETI-1008                                        50
+
+-
+    Retrieval Augmented Generation (RAG)
+    Database creation and retrieval workflows
+
+                                                                               Retrieve
+                                                                           relevant chunks          Assign ranks              Pre-process
+                                                                       based on vector distance      to chunks                User queries
+
+                       Prompt                            Embedding                                                                                            Response
+                                                                              Retriever             Re-Ranker                 Consolidator        LLM
+                                                           Model
+
+
+                                                                                                                     Prompt                    Public API
+                    User Input                        Assign vectors                       Prompt
+                                                                                              +                         +                           or
+                      Query                         to prompt chunks                                                 ranked                   Local Service
+                                                                                           chunks
+                                                                                                                     chunks
+
+                                                                                  Chunks
+
+
+                                                                                                      Assign
+                                                                                                      Vectors                                Fragment docs
+                                                                                                     To chunks                                 Into chunks
+
+
+                 Model Specific                                                Vector
+                                                                                                     Embedding
+                                                                                                                                                Chunker
+                                                                                                                               Chunks                           Docs
+                   Database                                                     DB
+                                                                                                       Model
+
+
+
+
+                                                                                                                                                    Public
+                                                                                                                                                     Web
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                                           BRKETI-1008                                               51
+
+-
+    Build an Agentic RAG (Python and LangGraph)
+
+      from langchain_text_splitters import RecursiveCharacterTextSplitter
+      from langchain_core.vectorstores import InMemoryVectorStore
+                                                                                                      Docs
+      from langchain_openai import OpenAIEmbeddings
+
+
+      urls = [
+          "https://lilianweng.github.io/posts/2023-06-23-agent/",
+          "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
+          "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
+      ]                                                                                            Chunker
+
+      docs = [WebBaseLoader(url).load() for url in urls]
+      docs_list = [item for sublist in docs for item in sublist]
+                                                                                 Fragment docs
+      text_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(        Into chunks
+          chunk_size=100, chunk_overlap=50
+      )                                                                                           Embedding
+      doc_splits = text_splitter.split_documents(docs_list)                                         Model
+
+      vectorstore = InMemoryVectorStore.from_documents(                          Assign vectors
+          documents=doc_splits, embedding=OpenAIEmbeddings()                       to chunks
+      )
+      retriever = vectorstore.as_retriever()                                      Store in DB
+
+
+                                                                                                   Vector
+                                                                                                    DB
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.       BRKETI-1008                                52
+
+-
+    Build an Agentic RAG (Python and LangGraph)
+    Create retriever tool for use in LangGraph
+
+      from langchain_text_splitters import RecursiveCharacterTextSplitter
+      from langchain_core.vectorstores import InMemoryVectorStore
+      from langchain_openai import OpenAIEmbeddings
+
+
+      urls = [
+          "https://lilianweng.github.io/posts/2023-06-23-agent/",
+          "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
+          "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
+      ]
+
+      docs = [WebBaseLoader(url).load() for url in urls]
+      docs_list = [item for sublist in docs for item in sublist]
+
+      text_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
+          chunk_size=100, chunk_overlap=50
+      )
+      doc_splits = text_splitter.split_documents(docs_list)
+
+      vectorstore = InMemoryVectorStore.from_documents(        from langchain.tools.retriever import create_retriever_tool
+          documents=doc_splits, embedding=OpenAIEmbeddings()
+      )                                                        # Retriever creation omitted
+      retriever = vectorstore.as_retriever()                   retriever_tool = create_retriever_tool(
+                                                                   retriever,
+                                                                   "retrieve_blog_posts",
+                                                                   "Search and return information about Lilian Weng blog posts.",
+                                                               )
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.       BRKETI-1008                                        53
+
+-
+                                                                             • Large Language Models
+                                                                             • Prompt Engineering
+                                                                             • Frameworks
+                                                                             • Retrieval Augmented Generation
+    Agentic Technologies
+                                                                             • Model Context Protocol
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                      54
+
+-
+    Tools
+    Adding real time, rich context to LLM prompts
+
+                                                                                            Intersight
+                                                                      Python SDK
+                                                                                            REST API
+                                                                                                            CISCO
+                                                                                                         INTERSIGHT
+      from intersight_api_client import get_api_client
+      from intersight.api import compute_api
+      from intersight.rest import ApiException
+
+      def get_servers() -> List[dict]:
+          api_client = get_api_client(api_key_id=API_KEY,
+                                       api_secret_file=API_SECRET,
+                                       endpoint=BASE_URL)
+          compute_api_instance = compute_api.ComputeApi(api_client)
+
+               api_response = compute_api_instance.get_compute_physical_summary_list()
+               servers = [{ "Name": server.name,
+                            "Model": server.model,                                       Same (Python) client code to
+                            "Serial": server.serial}
+                            for server in api_response.results]                          access the needed data from
+               return servers
+                                                                                         relevant services.
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.         BRKETI-1008                               55
+
+-
+    Tools
+    Adding real time, rich context to LLM prompts
+
+
+      from intersight_api_client import get_api_client
+      from intersight.api import compute_api                                             Decorator
+      from intersight.rest import ApiException
+                                                                                         Tool Metadata:   Framework extracts
+      @tool
+      def get_servers() -> List[dict]:                                                   • Name           metadata, makes it
+          """                                                                                             available to model.
+          Fetches a list of server data from Cisco Intersight. The server data           • Description
+          will include the server name, model, and serial number in a dictionary
+          format.                                                                        • Arguments
+               Returns:
+                   List of dictionaries, each containing server details name, model,
+                   and serial number.
+               ""”
+               api_client = get_api_client(api_key_id=API_KEY,
+                                           api_secret_file=API_SECRET,
+                                           endpoint=BASE_URL)                            Same (Python) client code to
+               compute_api_instance = compute_api.ComputeApi(api_client)
+                                                                                         access the needed data from
+               api_response = compute_api_instance.get_compute_physical_summary_list()
+               servers = [{ "Name": server.name,
+                                                                                         relevant services.
+                            "Model": server.model,
+                            "Serial": server.serial}                                     Add context for model to know
+                            for server in api_response.results]
+               return servers                                                            where to find missing data.
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.         BRKETI-1008                                  56
+
+-
+    Tools                                                                  Must have expertise in all of these!!!
+    Framework specific implementations
+
+
+
+                                                                CrewAI                                 Intersight
+                                                                           Python SDK
+                                                                 Tool                                  REST API        CISCO
+                                                                                                                    INTERSIGHT
+
+
+
+                                                               LangGraph                                  ND
+                                                                           Python SDK
+                                                                 Tool                                  REST API
+                                                                                                                    CISCO NEXUS
+                                                                                                                    DASHBOARD
+
+
+
+
+                                                               AutoGen                                    HF
+                                                                           Python SDK
+                                                                 Tool                                  REST API
+                                                                                                                    CISCO NEXUS
+                                                                                                                    HYPERFABRIC
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.               BRKETI-1008                                    57
+
+-
+    Model Context Protocol
+    One interface to rule them all
+                                                                          Expertise is Optional!!!
+                                                                             (Open Source)
+
+                                                  LangChain     MCP                   Intersight     Intersight
+                                                  MCP Client   Protocol             MCP Server       REST API        CISCO
+                                                                                                                  INTERSIGHT
+
+
+
+                                                    CrewAI      MCP                  Nexus DB           ND
+                                                  MCP Client   Protocol             MCP Server       REST API
+                                                                                                                  CISCO NEXUS
+                                                                                                                  DASHBOARD
+
+
+
+
+                                                   AutoGen      MCP                  Nexus HF           HF
+                                                  MCP Client   Protocol             MCP Server       REST API
+                                                                                                                  CISCO NEXUS
+                                         MCP Compatible                                                           HYPERFABRIC
+                                           Application
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                   BRKETI-1008                              58
+
+-
+    Model Context Protocol
+    More than just a standard interface
+
+
+
+
+                                                                                                               Prompt
+                                          Tools                         Resources
+                                                                                                              Templates
+                               Tool Discovery                        Resource Discovery                    Prompt Discovery
+           Messaging: Standard APIs for                         Read-only information provided       Best practice, validated prompt
+             sending/receiving data                            by the service but not necessarily     templates exposed by Server
+                                                               used as context for the language
+           Transport: Built-in connection                                                           Intention is for provider to expose
+                                                                            models.
+              mechanisms (stdio, SSE,                                                               high quality templates that results
+                 Streaming HTTP)                               Example resources include files       in a more consistent experience.
+                                                                   and database records.
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                 BRKETI-1008                                     59
+
+-
+    MCP Server
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   60
+
+-
+    MCP Client (parts 1 and 2)
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   61
+
+-
+    MCP Client (part 3)
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   62
+
+-
+    Pause and Review
+    Remember all the pieces before we start assembling
+
+
+
+
+                                                               RAG/Vector DB                      Tools/MCP
+                                 Autonomy
+
+
+
+
+                                                               LLMs                     Prompts      Frameworks
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                   BRKETI-1008                        63
+
+-
+Agentic Patterns
+                                                                                                 Prompt Engineering
+
+                                                                             • Planning/Reasoning
+                                                                             • Reflection
+    Agentic Patterns                                                         • Tool Calling
+
+                                                                                              External data sources/MCP
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                       65
+
+-
+                                                                             • Planning/Reasoning
+                                                                             • Reflection
+    Agentic Patterns                                                         • Tool Calling
+                                                                             • Memory
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                          66
+
+-
+    Memory
+    Different types, different purposes
+
+
+
+
+        Agent State                                                          Lessons Learned
+              (thread)                                                       (across threads)
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008        67
+
+-
+    Managing Short Term Memory
+    Balancing precision and recall
+
+
+                                                                                Context windows are finite but
+                                                                             research shows LLMs perform poorly
+                                                                              or get distracted with excessive or
+                                                                                      superfluous context
+
+
+
+
+             Filtering focuses on simply removing
+              stale messages, typically via basic
+             LRU (least recently used) strategies.
+
+            Summarization techniques attempt to
+              preserve precision and recall of
+              response by retaining important
+                details of messages pruned.
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                68
+
+-
+    Long-Term Memory
+    Human Memory inspired strategies
+
+
+
+
+                                        Semantic                    Procedural                       Episodic
+
+                          Facts: information learned           Instructions: Identifying and   Experiences: Summarized
+                            during the course of                refining courses of action        history of activities,
+                                   operation.                   during course of operation      evaluation of outcomes
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.              BRKETI-1008                                 69
+
+-
+    Using Memory to Improve Context
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   70
+
+-
+                                                                             • Planning/Reasoning
+                                                                             • Reflection
+    Agentic Patterns                                                         • Tool Calling
+                                                                             • Memory
+
+                                                                                               Prompt Engineering
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                     71
+
+-
+                                                                             • Planning/Reasoning
+                                                                             • Reflection
+    Agentic Patterns                                                         • Tool Calling
+                                                                             • Memory
+                                                                             • Collaboration
+                                                                                      … we need more technology!
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                         72
+
+-
+                                                                             • Large Language Models
+                                                                             • Prompt Engineering
+                                                                             • Frameworks
+                                                                             • Retrieval Augmented Generation
+    Agentic Technologies
+                                                                             • Model Context Protocol
+                                                                             • Agent to Agent Protocol
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                      73
+
+-
+    Agent 2 Agent Protocol
+    Driving collaboration among agentic experts
+
+
+
+
+                                                                            Session
+
+                                                               JSON-RPC
+
+
+
+
+                                                                                          REST API
+                                                                          Data Models
+
+                                                                           Interface
+
+                                                                          Connection
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                BRKETI-1008              75
+
+-
+    Agent 2 Agent Protocol
+    Driving collaboration among agentic experts
+
+
+
+
+                                                                              Poll, push, and streaming support
+                                                               A2A Protocol
+
+
+
+
+                                                                                                                  A2A Protocol
+                                                                                Broad data modality support
+
+                                                                                Task management workflows
+
+                                                                               Common transport and format
+
+
+
+                                                                               Authentication and Authorization
+
+                                                                                “User Experience” Negotiation
+
+                                                                                    Capability “Discovery”
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                               BRKETI-1008                           76
+
+-
+                                                                             • Large Language Models
+                                                                             • Prompt Engineering
+                                                                             • Retrieval Augmented Generation
+                                                                             • Frameworks
+    Agentic Technologies
+                                                                             • Model Context Protocol
+                                                                             • Agent to Agent Protocol
+                                                                             • Internet of Agents
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                      77
+
+-
+    Is the current state of agentic technologies sufficient?
+    Don’t we have enough protocols?
+
+
+
+                      Highly specialized agents that           MCP relies on someone           Hard coded agent locations.
+                      can autonomously perform a               building the MCP server for a   “Discovery” is for capabilities
+                      specific set of tasks                    service of interest. Coverage   after the agent is specified.
+                                                               concerns for MCP Server and
+                                                               service SDK.
+                                                                                               Requires the agent to be
+                      Model Context Protocol to                                                deployed and operational –
+                      interface with any number of             MCP Server is another app       only useful for general
+                      data sources to empower our              service that needs to be        services.
+                      agents to be more reliable               lifecycled.
+
+                                                                                               What if my “agent” is really
+                                                               Well behaved APIs have a        an agent of agents? How do I
+                      A2A Protocol to find other               published OpenAPI spec for      bring those together into a
+                      agents to collaborate with               consuming the API. Complete     single “super agent”
+                      and perform more dynamic,                coverage is a tedious and       definition and deployment?
+                      more complex tasks                       fragile endeavour.              How will they be aware of
+                                                                                               each other and collaborate?
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.             BRKETI-1008                                   78
+
+-
+                                                                                            • Agent Identity, Announcement,
+                                                                                              Discovery and Verification
+           What capabilities would
+                                                                                            • Agentic ensemble workflows,
+           an “Internet of Agents”                                                            composition, deployment and
+                                                                                              supervision
+                   require?
+                                                                                            • Interoperability between agents from
+                                                                                              multiple agentic frameworks and
+                                                                                              contexts
+                                                          EVALUATE                          • Agent to agent connectivity and
+                                                                                              interworking
+                                                                                            • Agentic ensemble trust and security
+                   DISCOVER                                COMPOSE   DEPLOY
+                                                                                            • Agentic ensemble observability,
+                                                                                              evaluation, metering
+
+                                                                                            … see also https://agntcy.org/
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                  BRKETI-1008                                    79
+
+-
+    Internet of Agents
+    A Suite of Protocols
+
+
+
+
+                                                                                 Semantic Layer
+                                                                                 • I/O Mapper Agent
+                                                                                 • Semantic Router Agent
+
+
+
+
+                                                                                                                                           Observability & Evaluation
+                                                                                                                   Agent Workflow Server
+                                        Agent Directory APIs
+
+
+
+
+                                                               Agent Directory
+
+
+
+
+                                                                                                                                              Agentic Ensemble
+
+
+
+
+                                                                                                                                                                        Agentic Ensemble
+                       Agent Identity
+
+
+
+
+                                                                                 Syntactic Layer
+
+
+
+
+                                                                                                                                                                            Security
+                                               OASF
+
+
+
+
+                                                                                 •   Agent Connect Protocol
+                                                                                 •   API-bridge Agent
+                                                                                 •   Human in the loop Agent
+
+
+                                                                                 Messaging Layer
+                                                                                 • Agent Gateway and Agent
+                                                                                   Gateway Protocol
+
+
+                                        DISCOVER                                           COMPOSE               DEPLOY                                     EVALUATE
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                                       BRKETI-1008                                                                    80
+
+-
+    Simplified AGNTCY stack for Internet of Agents
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008   81
+
+-
+Let’s Build and Agent
+    Essay Writer
+
+                                                           Internet
+                                                                                                            Research
+                                                                                                             Critique
+
+
+
+
+                       Start                           Planner        Researcher                 Generate
+
+
+
+
+                     State                                                                                   Reflect
+                                                          Topic         Outline                    Draft
+
+
+
+                                                                                                   End
+
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                       BRKETI-1008                          83
+
+-
+      Environment, State and Graph
+    #!/usr/bin/env python3                                                      # Instantiate Graph
+                                                                                builder = StateGraph(AgentState)
+    # Load keys for model and internet search
+    from dotenv import load_dotenv                                              # Add nodes
+    load_dotenv()                                                               builder.add_node("planner", plan_node)
+                                                                                builder.add_node("research_plan", research_plan_node)
+    # Load LangGraph modules                                                    builder.add_node("generate", generation_node)
+    from langgraph.graph import StateGraph, END                                 builder.add_node("reflect", reflection_node)
+    from typing import TypedDict, Annotated, List                               builder.add_node("research_critique", research_critique_node)
+    from langchain_core.messages import SystemMessage, HumanMessage
+                                                                                # Define "start"
+    # Agent state for Essay Writer                                              builder.set_entry_point("planner")
+    class AgentState(TypedDict):
+        task: str                                                               # Static edges
+        plan: str                                                               builder.add_edge("planner", "research_plan")
+        draft: str                                                              builder.add_edge("research_plan", "generate")
+        critique: str                                                           builder.add_edge("reflect", "research_critique")
+        content: List[str]                                                      builder.add_edge("research_critique", "generate")
+        revision_number: int
+        max_revisions: int                                                      # Conditional edge
+                                                                                builder.add_conditional_edges(
+    # Loop termination                                                              "generate", should_continue,
+    def should_continue(state):                                                     {END: END, "reflect": "reflect"}
+        if state["revision_number"] > state["max_revisions"]:                   )
+            return END
+        return "reflect"                                                        graph = builder.compile()
+
+
+        https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+      © 2025 Cisco and/or its affiliates. All rights reserved.         BRKETI-1008                                              84
+
+-
+    Essay Writer
+
+                                                           Internet
+                                                                                                            Research
+                                                                                                             Critique
+
+
+
+
+                       Start                           Planner        Researcher                 Generate
+
+
+
+
+          “You are an expert writer                                                                          Reflect
+            tasked with writing a
+           high-level outline of an
+            essay. Write such an
+             outline for the user
+           provided topic. Give an
+          outline of the essay along
+          with any relevant notes or                                                               End
+              instructions for the
+                   sections.”
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                       BRKETI-1008                          85
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+-
+      The Model and the Planner Node
+      With some insight into state behavior
+    from langchain.chat_models import init_chat_model
+    model = init_chat_model("ollama:llama3.2")
+
+
+    PLAN_PROMPT = """You are an expert writer tasked with
+    writing a high level outline of an essay. Write such an
+    outline for the user provided topic. Give an outline of
+    the essay along with any relevant notes or instructions
+    for the sections."""
+                                                                                     LangGraph state behavior:
+                                                                                     • Current state is passed into the node
+    def plan_node(state: AgentState):
+        messages = [                                                                 • State updates are returned by the node
+            SystemMessage(content=PLAN_PROMPT),
+            HumanMessage(content=state['task'])                                      • Updates integrated into state by graph
+        ]
+        response = model.invoke(messages)
+        return {"plan": response.content}
+
+                                                                                      Initial prompt sent as “task”
+                                                                                        key in the current state.
+
+
+
+
+        https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+      © 2025 Cisco and/or its affiliates. All rights reserved.         BRKETI-1008                                        86
+
+-
+    Essay Writer
+
+                                                           Internet
+                                                                                                                     Research
+                                                                                                                      Critique
+
+
+
+
+                       Start                           Planner        Researcher                          Generate
+
+
+
+
+          “You are an expert writer                                                                                   Reflect
+                                                                        “You are a researcher
+            tasked with writing a
+                                                                        charged with providing
+           high-level outline of an
+                                                                        information that can be
+            essay. Write such an
+                                                                         used when writing the
+             outline for the user
+                                                                      following essay. Generate
+           provided topic. Give an
+                                                                        a list of search queries
+          outline of the essay along
+          with any relevant notes or
+                                                                          that will gather any              End
+                                                                      relevant information. Only
+              instructions for the
+                                                                      generate 3 queries max.”
+                   sections.”
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                                BRKETI-1008                          87
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+-
+      The Researcher Node
+      Calling services without tools
+
+    from pydantic import BaseModel
+
+    class Queries(BaseModel):
+        queries: List[str]
+
+    from tavily import TavilyClient
+    tavily = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
+
+    RESEARCH_PLAN_PROMPT = """You are a researcher charged with
+    providing information that can be used when writing the following
+    essay. Generate a list of search queries that will gather any
+    relevant information. Only generate 3 queries max."""
+
+    def research_plan_node(state: AgentState):
+        messages = [
+            SystemMessage(content=RESEARCH_PLAN_PROMPT),
+            HumanMessage(content=state['task'])                          LLM prompting with structured
+        ]
+                                                                        output, initialized with the schema
+         structured_model = model.with_structured_output(Queries)           to be used in the output
+         queries = structured_model.invoke(messages)
+
+         content = state['content'] if 'content' in state else []       Executing Internet searches and
+         for q in queries.queries:
+             response = tavily.search(query=q, max_results=2)           parsing the results that are to be
+             for r in response['results']:                              stored as new state (“content”)
+                 content.append(r['content'])
+
+         return {"content": content}
+      © 2025 Cisco and/or its affiliates. All rights reserved.                                      88
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+-
+    Essay Writer                                                           “You are an essay assistant tasked
+                                                                            with writing excellent 5-paragraph
+                                                                             essays. Generate the best essay
+                                                                            possible for the user's request and
+                                                                                the initial outline. If the user
+                                                           Internet          provides critique, respond with a
+                                                                             revised version of your previous
+                                                                            attempts. Utilize all the information    Research
+                                                                                   below as needed: […]”              Critique
+
+
+
+
+                       Start                           Planner        Researcher                          Generate
+
+
+
+
+          “You are an expert writer                                                                                   Reflect
+                                                                        “You are a researcher
+            tasked with writing a
+                                                                        charged with providing
+           high-level outline of an
+                                                                        information that can be
+            essay. Write such an
+                                                                         used when writing the
+             outline for the user
+                                                                      following essay. Generate
+           provided topic. Give an
+                                                                        a list of search queries
+          outline of the essay along
+          with any relevant notes or
+                                                                          that will gather any              End
+                                                                      relevant information. Only
+              instructions for the
+                                                                      generate 3 queries max.”
+                   sections.”
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                                BRKETI-1008                          89
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+-
+      The Generate Node
+                                                                                     The writer prompt not only has
+    WRITER_PROMPT = """You are an essay assistant tasked with writing
+                                                                                    instructions on the task but what
+    excellent 5-paragraph essays. Generate the best essay possible for the         information to expect for the task
+    user's request and the initial outline. If the user provides critique,
+    respond with a revised version of your previous attempts. Utilize all
+    the information below as needed:
+                                                                                    Even instructions for input from
+    ------                                                                            nodes later in the workflow
+    {content}"""
+
+    def generation_node(state: AgentState):
+        # Content is the research results from 3 searches
+        content = "\n\n".join(state['content'] or [])
+                                                                                   Bring together the efforts of the
+        # Original ask and the generated plan
+        prompt = f"{state['task']}\n\nHere is my plan:\n\n{state['plan']}"
+                                                                                    various nodes into a succinct
+                                                                                   system prompt and user prompt
+        messages = [
+            SystemMessage(content=WRITER_PROMPT.format(content=content)),
+            HumanMessage(content=prompt)
+        ]
+
+        response = model.invoke(messages)                                          Executing Internet searches and
+        return {
+            "draft": response.content,                                             parsing the results that are to be
+        }
+            "revision_number": state.get("revision_number", 1) + 1
+                                                                                   stored as new state (“content”)
+
+      https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+      © 2025 Cisco and/or its affiliates. All rights reserved.       BRKETI-1008                            90
+
+-
+    Essay Writer                                                           “You are an essay assistant tasked
+                                                                            with writing excellent 5-paragraph
+                                                                                                                                  “You are a researcher
+                                                                                                                                  charged with providing
+                                                                                                                                   information that can
+                                                                             essays. Generate the best essay
+                                                                                                                                  be used when making
+                                                                            possible for the user's request and
+                                                                                                                                 any requested revisions
+                                                                                the initial outline. If the user
+                                                                                                                                   (as outlined below).
+                                                           Internet          provides critique, respond with a
+                                                                                                                                 Generate a list of search
+                                                                             revised version of your previous
+                                                                                                                     Research     queries that will gather
+                                                                            attempts. Utilize all the information
+                                                                                                                                 any relevant information.
+                                                                                   below as needed: […]”              Critique   Only generate 3 queries
+                                                                                                                                           max.”
+
+
+
+
+                       Start                           Planner        Researcher                          Generate
+
+
+
+                                                                                                                                      “You are a teacher
+          “You are an expert writer                                                                                   Reflect          grading an essay
+                                                                        “You are a researcher                                       submission. Generate
+            tasked with writing a
+                                                                        charged with providing                                           critique and
+           high-level outline of an
+                                                                        information that can be                                   recommendations for the
+            essay. Write such an
+                                                                         used when writing the                                        user's submission.
+             outline for the user
+                                                                      following essay. Generate                                        Provide detailed
+           provided topic. Give an
+                                                                        a list of search queries                                      recommendations,
+          outline of the essay along
+          with any relevant notes or
+                                                                          that will gather any              End                     including requests for
+                                                                      relevant information. Only                                 length, depth, style, etc.”.
+              instructions for the
+                                                                      generate 3 queries max.”
+                   sections.”
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                                BRKETI-1008                                   91
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+-
+     Reflect and Research Critique Nodes
+
+    REFLECTION_PROMPT = """You are a teacher grading an essay                                       RESEARCH_CRITIQUE_PROMPT = """You are a researcher charged
+    submission. Generate critique and recommendations for the                                       with providing information that can be used when making any
+    user's submission. Provide detailed recommendations,                                            requested revisions (as outlined below). Generate a list of
+    including requests for length, depth, style, etc."""                                            search queries that will gather any relevant information.
+                                                                                                    Only generate 3 queries max."""
+    def reflection_node(state: AgentState):
+        messages = [                                                                                def research_critique_node(state: AgentState):
+            SystemMessage(content=REFLECTION_PROMPT),                                                   messages = [
+            HumanMessage(content=state['draft'])                                                            SystemMessage(content=RESEARCH_CRITIQUE_PROMPT),
+        ]                                                                                                   HumanMessage(content=state['critique'])
+        response = model.invoke(messages)                                                               ]
+        return {"critique": response.content}
+                                                                                                         structured_model = model.with_structured_output(Queries)
+                                                                                                         queries = structured_model.invoke(messages)
+
+                            Reflection is a prompting exercise.                                          # Use Tavily to execute the searches
+                                                                                                         content = state['content'] if 'content' in state else []
+                                                                                                         for q in queries.queries:
+                                                                                                             response = tavily.search(query=q, max_results=2)
+                                                                Only the prompt has changed                  for r in response['results']:
+                                                                                                                 content.append(r['content'])
+                                                                  for the node researching               return {"content": content}
+                                                                gaps based on the ”critique”
+
+
+
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+     © 2025 Cisco and/or its affiliates. All rights reserved.                              BRKETI-1008                                               92
+
+-
+     Run the Agent, Initial Planning
+
+     thread = {"configurable": {"thread_id": "1"}}
+
+     initial_state = {
+         "task": "what is the difference between langchain and langsmith",
+         "max_revisions": 2,
+         "revision_number": 1
+     }
+
+     for s in graph.stream(initial_state, thread):
+                                                                                                        Planning Node Output
+         print(s)
+                                                                   Here's a high-level outline of an essay comparing LangChain and
+                                                                   LangSmith:
+
+                                                                   **Title:** "A Comparative Analysis of LangChain and LangSmith:
+                                                                   Artificial Intelligence Models for Text Generation"
+
+                                                                   **I. Introduction**
+
+                                                                   * Brief overview of the importance of natural language processing
+                                                                     (NLP) in AI
+                                                                   * Explanation of the two models to be compared: LangChain and LangSmith
+                                                                   * Thesis statement: While both LangChain and LangSmith are innovative
+                                                                     AI models for text generation, they have distinct differences in their
+                                                                     architecture, capabilities, and applications.
+
+                                                                   **II. Architectural Overview**
+
+                                                                   [...]
+
+
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+     © 2025 Cisco and/or its affiliates. All rights reserved.              BRKETI-1008                                          93
+
+-
+     Research the Plan, Generate the Draft
+     Research                                                                                                                    Generate
+     # LangChain vs LangGraph vs LangFlow vs LangSmith: A                   Based on the provided information, here is a 5-paragraph
+     Detailed Comparison In the rapidly evolving world of AI,               essay that compares LangChain and LangSmith:
+     building applications powered by advanced language models
+     like GPT-4 or Llama 3 has become more accessible, thanks to            LangChain and LangSmith are two innovative AI models
+     frameworks like **LangChain**, **LangGraph**, **LangFlow**,            designed for text generation, with distinct differences in
+     and **LangSmith**. While these tools share some                        their architecture, capabilities, and applications. While
+     similarities, they cater to different aspects of AI                    both models aim to improve natural language processing (NLP)
+     application development. LangChain is an open-source                   tasks, they employ different approaches to achieve this
+     framework designed to streamline the development of                    goal. LangChain is an open-source framework that utilizes
+     applications leveraging language models. LangFlow simplifies           graph neural networks (GNNs) and attention mechanisms to
+     the prototyping process by providing a visual, drag-and-drop           process input sequences and generate output text. In
+     interface to design and test workflows. LangSmith is a                 contrast, LangSmith relies on transformer-based models and
+     monitoring and testing tool for LLM applications in                    multimodal fusion to integrate language and vision
+     production. By leveraging these tools effectively, you can             components for a more comprehensive understanding.
+     streamline your AI development process and focus on
+     delivering impactful solutions.                                        One key difference between the two models lies in their text
+                                                                            generation capabilities. LangChain's performance is
+     But when it’s time to troubleshoot or improve your                     evaluated on various NLP tasks, such as language translation
+     workflows, LangSmith steps in with tools to analyze, debug,            and text summarization, with notable strengths in generating
+     and optimize. When it comes to practical application, I                coherent and contextually relevant text. However, its
+     always say: “Show, don’t tell.” I’ve used both LangChain and           handling of ambiguity and uncertainty may be limited,
+     LangSmith extensively, and I’ve found that they complement             leading to a higher likelihood of errors or inconsistencies.
+     each other beautifully when you’re building and fine-tuning            LangSmith, on the other hand, demonstrates impressive
+     LLM-based workflows. Having spent countless hours building             capabilities in addressing these challenges, thanks to its
+     and debugging LLM-based systems, I’ve learned that using               advanced transformer architecture and multimodal fusion.
+
+     [...]                                                                  [...]
+
+
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+     © 2025 Cisco and/or its affiliates. All rights reserved.      BRKETI-1008                                              94
+
+-
+     Reflect/Critique, Research the Critique
+     Reflect                                                                                                                     Research
+     **Overall Assessment**                                                 [ previous research omitted ... ]
+
+     Your essay provides a clear and concise comparison between             If you’re responsible for ensuring your AI models work in
+     LangChain and LangSmith, highlighting their distinct                   production, or you need to frequently debug and monitor your
+     differences in architecture, capabilities, and applications.           pipelines, Langsmith is your go-to tool. In short, while
+     You have done an excellent job of summarizing the key points           Langchain excels at managing and scaling model workflows,
+     of each model, as well as their strengths and limitations.             Langsmith is designed for those times when you need deep
+                                                                            visibility and control over large, complex AI systems in
+     **Recommendations**                                                    production. But if you’re managing a complex AI pipeline
+                                                                            with multiple models that need debugging and orchestrating,
+     To take your analysis to the next level, I recommend that              Langsmith’s capabilities become essential. If you’re
+     you consider the following suggestions:                                debugging complex AI models or managing large-scale
+                                                                            workflows with multiple moving parts, Langsmith’s advanced
+     [ ... ]                                                                debugging and orchestration features will be indispensable.
+                                                                            Choosing between Langchain and Langsmith boils down to
+     **Grade: B+**                                                          understanding your project’s complexity, scalability needs,
+                                                                            and the level of control you want over your AI models.
+     Based on your strong foundation in comparing LangChain and
+     LangSmith, I would award you a grade of B+. Your essay                 [ ... ]
+     demonstrates a solid understanding of the key differences
+     between these two models. With some further development and
+     refinement, it has the potential to be an outstanding piece
+     of writing.
+
+
+
+
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+     © 2025 Cisco and/or its affiliates. All rights reserved.      BRKETI-1008                                              95
+
+-
+     Final Result
+     Original Draft                                                                                                          Final Draft
+     Based on the provided information, here is a 5-paragraph               Here is a detailed essay comparing LangChain and LangSmith:
+     essay that compares LangChain and LangSmith:
+                                                                            **A Comparative Analysis of LangChain and LangSmith:
+     LangChain and LangSmith are two innovative AI models                   Artificial Intelligence Models for Text Generation**
+     designed for text generation, with distinct differences in
+     their architecture, capabilities, and applications. While              In the rapidly evolving field of natural language processing
+     both models aim to improve natural language processing (NLP)           (NLP), artificial intelligence (AI) models have become
+     tasks, they employ different approaches to achieve this                increasingly sophisticated in their ability to generate
+     goal. LangChain is an open-source framework that utilizes              human-like text. Two such models, LangChain and LangSmith,
+     graph neural networks (GNNs) and attention mechanisms to               have gained significant attention in recent years due to
+     process input sequences and generate output text. In                   their innovative approaches to text generation. While both
+     contrast, LangSmith relies on transformer-based models and             models share some similarities, they differ significantly in
+     multimodal fusion to integrate language and vision                     their architecture, capabilities, and applications.
+     components for a more comprehensive understanding.
+                                                                            **I. Architectural Overview**
+     One key difference between the two models lies in their text
+     generation capabilities. LangChain's performance is                    LangChain is an open-source framework designed to streamline
+     evaluated on various NLP tasks, such as language translation           the development of applications leveraging language models
+     and text summarization, with notable strengths in generating           (1). Its architecture is based on graph neural networks
+     coherent and contextually relevant text. However, its                  (GNNs) and attention mechanisms, which enable it to process
+     handling of ambiguity and uncertainty may be limited,                  input sequences and generate output text with high accuracy.
+     leading to a higher likelihood of errors or inconsistencies.           LangChain's GNN-based approach allows for efficient
+     LangSmith, on the other hand, demonstrates impressive                  processing of complex relationships between words in a
+     capabilities in addressing these challenges, thanks to its             sequence, resulting in more coherent and contextually
+     advanced transformer architecture and multimodal fusion.               relevant text.
+
+     [...]                                                                  [ ... ]
+
+
+    https://learn.deeplearning.ai/courses/ai-agents-in-langgraph
+     © 2025 Cisco and/or its affiliates. All rights reserved.      BRKETI-1008                                              96
+
+-
+Wrapping it all up
+
+
+
+
+                     97
+    Did I mention it’s a rapidly evolving space?
+
+    • Low barrier to entry
+
+
+    • Many models (paid and free) than provide a great deal of utility
+
+
+    • Caveat lector
+        • A LOT of hype and a rugby scrum for attention
+
+
+    • Caveat utens
+        • A mad rush to stake a claim with less than a MVP solution
+
+
+    • Choose approaches that favor flexibility and be ready to pivot quickly
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008     98
+
+-
+    Topics Covered in Other Sessions
+    • Python Language Fundamentals
+        • LTRCRT-3100 - Building Python Applications for DevNet Professional and Expert Candidates
+        • DEVNET-2160 – Natural Language Processing (NLP) using Python
+
+
+    • Large Language Model architecture and training
+        • BRKETI-1005 - The GenAI Journey: From Machine Learning to the Agentic Internet
+        • BRKXAR-2019 - Mastering Generative AI: How Cisco is Empowering the Future with LLMs
+
+
+    • Broader Implications of Agentic AI applications
+        • BRKNWT-2506 - Everything you always wanted to know about AI Agents but were afraid to ask
+        • BRKETI-2411 - Connecting Your Data to LLMs: Identity, Functions and Agents are all you Need
+
+
+    • Multi-Agent Interoperability
+        • BRKETI-1009 - The Internet of Agents: Building an Open and Interoperable Agentic AI Ecosystem
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.   BRKETI-1008                                99
+
+-
+                                                               Complete Your Session Evaluations
+
+
+
+
+         Complete a minimum of                                    Earn 100 points per                  Level up and earn   Complete your surveys
+         4 session surveys and                                    survey completed                     exclusive prizes!   in the Cisco Live
+         the Overall Event                                        and compete on the                                       mobile app.
+         Survey to be entered in                                  Cisco Live Challenge
+         a drawing to win 1 of 5                                  leaderboard.
+         full conference passes
+         to Cisco Live 2026.
+
+
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                             BRKETI-1008                                   100
+
+-
+                                                                 Continue your education
+
+
+
+
+         Visit the Cisco                                       Book your one-on-one                 Attend the interactive   Visit the On-Demand
+         Showcase for related                                  Meet the Engineer                    education with DevNet,   Library for more
+         demos                                                 meeting                              Capture the Flag, and    sessions at
+                                                                                                    Walk-in Labs             www.CiscoLive.com/
+                                                                                                                             on-demand
+
+
+
+
+                                                                            Contact me via WebEx
+
+
+    © 2025 Cisco and/or its affiliates. All rights reserved.                          BRKETI-1008                                         101
+
+-
+Thank you
+

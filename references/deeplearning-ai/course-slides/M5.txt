@@ -1,0 +1,1079 @@
+Agentic AI
+M5: Patterns for highly
+autonomous agents
+
+Patterns for highly
+autonomous agents
+Planning workflows
+
+Planning example: Customer service agent
+Inventory Database
+id
+
+name
+
+description
+
+price
+
+stock
+
+1001
+
+Aviator
+
+Timeless pilot style for any
+occasion, metal frame
+
+80
+
+12
+
+1002
+
+Catseye
+
+Glamorous 1950s profile,
+plastic frame
+
+60
+
+28
+
+1003
+
+Moon
+
+Oversized round style,
+plastic frame
+
+120
+
+15
+
+1004
+
+Classic
+
+Classic round profile, gold
+frame
+
+60
+
+9
+
+Customer query:
+Do you have any
+round sunglasses
+in stock that are
+under $100?
+
+Yes, we have our Classic
+sunglasses, which are a
+classic round metal frame
+and cost $60
+Andrew Ng
+
+Planning example: Customer service agent
+system
+prompt
+
+You have access to the following
+tools:
+{description of tools}
+Return a step-by-step plan to carry
+out the user’s request.
+
+Do you have any
+round sunglasses
+in stock that are
+under $100?
+
+LLM
+
+1.
+2.
+3.
+
+Use get_item_descriptions
+tool to find round sunglasses
+Use check_inventory to see
+if results are in stock
+Use get_item_price to see if
+in-stock results are <$100
+
+Tools
+get_item_
+descriptions
+
+check_
+inventory
+
+process_
+item_return
+
+get_item_
+price
+
+check_past_
+transactions
+
+process_
+item_sale
+
+Step 1 text
+
+LLM
+
+get_item_
+descriptions
+
+Step 1 output,
+Step 2 text
+
+LLM
+
+check_
+inventory
+
+Step 2 output,
+Step 3 text
+
+LLM
+
+get_item_
+price
+
+Planning example: Customer service agent
+system
+prompt
+
+You have access to the following
+tools:
+{description of tools}
+
+I would like to
+return the gold
+frame glasses I
+purchased, but not
+the metal frame
+ones.
+
+Return a step-by-step plan to carry
+out the user’s request.
+
+LLM
+
+1.
+2.
+3.
+
+Use check_past_transactions
+to find which glasses they
+bought
+Use get_item_descriptions to
+find the gold frame glasses
+Use process_item_return to
+return the gold-framed glasses
+
+Tools
+get_item_
+descriptions
+
+check_
+inventory
+
+process_
+item_return
+
+get_item_
+price
+
+check_past_
+transactions
+
+process_
+item_sale
+
+Step 1 text
+
+LLM
+
+check_past_
+transactions
+
+Step 1 output,
+Step 2 text
+
+LLM
+
+get_item_
+descriptions
+
+Step 2 output,
+Step 3 text
+
+LLM
+
+process_
+item_return
+
+Planning example: Email assistant
+system
+prompt
+
+You have access to the following
+tools:
+
+Tools
+
+{description of tools}
+Reply to that email
+invitation from
+Bob about dinner
+in New York and
+tell him I’ll attend.
+Then archive his
+email.
+
+Return a step-by-step plan to carry
+out the user’s request.
+
+LLM
+1.
+
+2.
+3.
+
+Use search_email to find
+emails from “Bob” that
+mention “dinner” and “New
+York”
+Use send_email tool to reply
+and confirm attendance
+Use move_email tool to move
+email to “archive” folder
+
+search_
+email
+
+move_
+email
+
+delete_
+email
+
+send_
+email
+
+Step 1 text
+
+LLM
+
+search_
+email
+
+Step 1 output,
+Step 2 text
+
+LLM
+
+send_
+email
+
+Step 2 output,
+Step 3 text
+
+LLM
+
+move_
+email
+
+Patterns for highly
+autonomous agents
+Creating and executing
+LLM plans
+
+Planning example: Customer service agent
+system
+prompt
+
+You have access to the following
+tools:
+{description of tools}
+Return a step-by-step plan to carry
+out the user’s request.
+
+Do you have any
+round sunglasses
+in stock that are
+under $100?
+
+LLM
+
+1.
+2.
+3.
+
+Use get_item_descriptions
+tool to find round sunglasses
+Use check_inventory to see
+if results are in stock
+Use get_item_price to see if
+in-stock results are <$100
+
+Tools
+get_item_
+descriptions
+
+check_
+inventory
+
+process_
+item_return
+
+get_item_
+price
+
+check_past_
+transactions
+
+process_
+Item_sale
+
+Step 1 text
+
+LLM
+
+get_item_
+descriptions
+
+Step 1 output,
+Step 2 text
+
+LLM
+
+check_
+inventory
+
+Step 2 output,
+Step 3 text
+
+LLM
+
+get_item_
+price
+
+Andrew Ng
+
+Formatting plan as JSON
+Updated system prompt
+
+You have access to the following tools:
+
+{
+"plan": [
+{
+"step": 1,
+"description": "Find round sunglasses",
+"tool": "get_item_descriptions",
+"args": {"query": "round sunglasses"}
+},
+{
+"step": 2,
+"description": "Check available stock",
+"tool": "check_inventory",
+"args": {"items": "results from step 1"}
+},
+…
+]
+
+{description of tools}
+Create a step-by-step plan in JSON format.
+Each step should have the following items:
+step number, description, tool name, and
+args.
+Do you have any
+round sunglasses
+in stock that are
+under $100?
+
+LLM
+
+}
+
+Andrew Ng
+
+Patterns for highly
+autonomous agents
+Planning with code
+execution
+
+The challenge of planning with tools
+Tools
+Which month had
+the highest sales of
+hot chocolate?
+
+date
+
+price coffee_name
+
+LLM
+
+Size
+
+1.
+
+2024-01-28 3.87
+
+Hot Chocolate
+
+M
+
+2.
+
+2024-03-01 2.89
+
+Cappuccino
+
+S
+
+3.
+
+2024-03-04 3.87
+
+Latte
+
+M
+
+...
+
+...
+
+...
+
+2025-03-23 4.57
+
+Latte
+
+L
+coffee_sales.csv
+
+4.
+5.
+6.
+
+get_column_
+max
+
+get_column_
+mean
+
+filter_rows
+
+get_column_
+min
+
+get_column_
+median
+
+sum_rows
+
+Use the filter_rows tool to extract transactions in
+January with coffee_name “Hot Chocolate”
+Use the get_column_mean to find the average
+amount
+Use the filter_rows tool to extract transactions in
+February with coffee_name “Hot Chocolate”
+Use the get_column_mean to find the average
+amount
+Repeat for March, April, May, …, December
+Determine the month with highest average using
+results of previous steps
+
+The challenge of planning with tools
+Tools
+Which month had
+the highest sales of
+hot chocolate?
+
+date
+
+price coffee_name
+
+LLM
+
+Size
+
+2024-01-28 3.87
+
+Hot Chocolate
+
+M
+
+2024-03-01 2.89
+
+Cappuccino
+
+S
+
+2024-03-04 3.87
+
+Latte
+
+M
+
+...
+
+...
+
+...
+
+2025-03-23 4.57
+
+Latte
+
+L
+
+get_column_
+max
+
+get_column_
+mean
+
+filter_rows
+
+get_column_
+min
+
+get_column_
+median
+
+sum_rows
+
+How many unique
+transactions last
+week?
+
+get_unique_
+entries
+
+What were the
+amounts of the last
+5 transactions?
+
+get_last_N_
+values
+
+…
+
+…
+
+• Brittle
+• Inefficient
+• Continuously
+dealing with
+edge cases
+
+Andrew Ng
+
+Planning with code execution
+system Write code to solve the
+prompt user’s query. Return your
+
+answer as python code
+delimited with
+<execute_python> and
+</execute_python> tags.
+
+<execute_python>
+import pandas as pd
+# Load CSV
+df = pd.read_csv("transactions.csv")
+# Ensure date column is parsed as datetime
+df["date"] = pd.to_datetime(df["date"])
+
+What were the
+amounts of the last
+5 transactions?
+
+LLM
+
+# Sort by date to get most recent transactions
+df_sorted = df.sort_values(by="date",
+ascending=False)
+# Select the last 5 transactions
+last_5 = df_sorted.head(5)
+# Show just the price column (amounts)
+print("Last 5 transaction amounts:")
+print(last_5["price"].to_list())
+</execute_python>
+
+Planning with code execution
+system Write code to solve the
+prompt user’s query. Return your
+
+answer as python code
+delimited with
+<execute_python> and
+</execute_python> tags.
+
+How many unique
+transactions last
+week?
+
+LLM
+
+<execute_python>
+import pandas as pd
+# Read CSV and parse the "date" column as datetime
+df = pd.read_csv("transactions.csv",
+parse_dates=["date"])
+# Define time window
+today = pd.Timestamp.today()
+week_ago = today - pd.Timedelta(days=7)
+# Filter rows where date is within last week
+last_week = df[df["date"].between(week_ago, today)]
+# Drop duplicate rows and count
+print(last_week.drop_duplicates().shape[0])
+</execute_python>
+
+Planning with code improves performance
+
+Model
+
+Successful task completion rate (%)
+[Adapted from “Executable Code actions Elicit Better LLM Agents”, Wang et al. 2024]
+
+Andrew Ng
+
+Patterns for highly
+autonomous agents
+Multi-agentic workflows
+
+Some tasks require more than 1 person!
+Task
+
+Team
+
+Create marketing assets
+
+Researcher
+Graphic Designer
+Writer
+
+Writing a research article
+
+Researcher
+Statistician
+Lead writer
+Editor
+
+Preparing a legal case
+
+Associate
+Paralegal
+Investigator
+Andrew Ng
+
+Example: Marketing team
+Researcher
+
+Graphic designer
+
+Writer
+
+Tasks
+• Analyze market trends
+• Research competitors
+
+Tasks
+• Create data visualizations
+• Create artwork
+
+Tasks
+• Transform research
+into report text and
+marketing copy
+
+Tools
+• Web search
+
+Tools
+• Image generation,
+manipulation
+• Code execution for chart
+generation
+
+Tools
+• (None)
+
+researcher
+
+graphic
+designer
+
+writer
+
+Andrew Ng
+
+Example: Marketing team with linear plan
+
+Create a summer
+marketing
+campaign for
+sunglasses
+
+researcher
+
+Here are current
+sunglasses
+trends and
+competitor
+offerings…
+
+research
+
+graphic
+designer
+
+Here are 5 data
+visualizations
+and 5 artwork
+options for the
+report…
+
+research,
+visualizations,
+artworks
+
+writer
+
+Final report
+
+Andrew Ng
+
+Example: Planning with multiple agents
+system
+prompt
+
+You have access to the following
+tools:
+{description of tools}
+Return a step-by-step plan to carry
+out the user’s request.
+
+Create a summer
+marketing
+campaign for
+sunglasses
+
+Tools
+get_item_
+descriptions
+
+check_
+inventory
+
+process_
+item_return
+
+get_item_
+price
+
+check_past_
+transactions
+
+process_
+item_sale
+
+LLM
+
+Andrew Ng
+
+Example: Planning with multiple agents
+system
+prompt
+
+You have access to the following
+tools:
+{description of tools}
+
+Agents
+researcher
+
+graphic
+designer
+
+writer
+
+Return a step-by-step plan to carry
+out the user’s request.
+Create a summer
+marketing
+campaign for
+sunglasses
+
+LLM
+
+Andrew Ng
+
+Example: Planning with multiple agents
+system
+prompt
+
+You are a marketing manager and
+have the following team of agents to
+work with:
+
+Agents
+researcher
+
+graphic
+designer
+
+writer
+
+{description of agents}
+Return a step-by-step plan to carry
+out the user’s request.
+Create a summer
+marketing
+campaign for
+sunglasses
+
+LLM
+
+Andrew Ng
+
+Example: Planning with multiple agents
+system
+prompt
+
+You are a marketing manager and
+have the following team of agents to
+work with:
+
+Agents
+researcher
+
+graphic
+designer
+
+writer
+
+{description of agents}
+Return a step-by-step plan to carry
+out the user’s request.
+Create a summer
+marketing
+campaign for
+sunglasses
+
+LLM
+1.
+2.
+3.
+4.
+
+Step 1 text
+
+researcher
+
+Step 1 output,
+Step 2 text
+
+graphic
+designer
+
+Step 2 output,
+Step 3 text
+
+writer
+
+marketing
+manager
+
+Ask researcher to research
+current sunglasses trends
+Ask graphic designer to
+create ad images
+Ask writer to create report
+Review report
+
+Andrew Ng
+
+Patterns for highly
+autonomous agents
+Communication patterns
+for multi-agent systems
+
+Example: Marketing team with linear plan
+Communication Pattern
+
+Create a summer
+marketing
+campaign for
+sunglasses
+
+researcher
+
+researcher
+
+Here are current
+sunglasses
+trends and
+competitor
+offerings…
+
+graphic
+designer
+
+research
+graphic
+designer
+
+Here are 5 data
+visualizations
+and 5 artwork
+options for the
+report…
+
+research,
+visualizations,
+artworks
+
+writer
+
+writer
+
+Final report
+
+Andrew Ng
+
+Example: Planning with multiple agents
+system
+prompt
+
+You are a marketing manager and
+have the following team of agents to
+work with:
+
+Agents
+researcher
+
+Communication
+Pattern
+{description of agents}
+Create a summer
+marketing
+campaign for
+sunglasses
+
+Return a step-by-step plan to carry
+marketing
+out the user’s request.
+manager
+
+LLM
+1.
+2.
+3.
+4.
+
+graphic
+designer
+
+writer
+
+Step 1 text
+
+researcher
+
+Step 1 output,
+Step 2writer
+text
+
+graphic
+designer
+
+Step 2 output,
+Step 3 text
+
+writer
+
+marketing
+manager
+
+graphic
+Ask
+researcher to research
+researcher
+designer
+current sunglasses trends
+Ask graphic designer to
+create ad images
+Ask writer to create report
+Review report
+
+Andrew Ng
+
+Other communication patterns
+Deeper hierarchy
+
+All-to-all
+
+marketing
+manager
+
+researcher
+
+web
+researcher
+
+graphic
+designer
+
+fact checker
+
+writer
+
+style writer
+
+marketing
+manager
+
+researcher
+
+graphic
+designer
+
+writer
+
+citation
+checker
+
+Andrew Ng
+
+Agentic AI
+Conclusion
+
+Summary
+•
+•
+•
+•
+•
+
+Why Agentic AI
+Reflection design pattern
+Tool use (function calling)
+Evals, error analysis
+Planning, multi-agent systems
+
+Andrew Ng
+
+End of M5
+
+
