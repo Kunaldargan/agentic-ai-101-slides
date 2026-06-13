@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -282,6 +283,49 @@
       text-transform: uppercase;
     }
     .prose td { color: var(--muted); }
+    .prose figure {
+      margin: 18px 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-solid);
+      box-shadow: var(--shadow);
+    }
+    .prose figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 160px;
+      object-fit: contain;
+      background: var(--soft);
+    }
+    .prose figcaption {
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .chart-container {
+      position: relative;
+      min-height: 320px;
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-solid);
+      box-shadow: var(--shadow);
+    }
+    .chart-error {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid color-mix(in srgb, #ef4444 55%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, #ef4444 10%, transparent);
+      color: #f87171;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
 
     /* ─── Metadata bar ─── */
     .meta-bar {
@@ -754,7 +798,7 @@
       </div>
     </div>
     <div class="header-actions" style="display:flex; align-items:center; gap:8px;">
-      <div class="port-settings" style="display:flex; align-items:center; gap:6px; margin-right:12px;">
+      <div class="port-settings" id="portSettings" style="display:flex; align-items:center; gap:6px; margin-right:12px;">
         <label for="apiBaseInput" style="font-size:10px; color:var(--muted); font-weight:600;">API URL/Port:</label>
         <input type="text" id="apiBaseInput" placeholder="http://127.0.0.1:8000" style="background:var(--soft); border:1px solid var(--line); color:var(--text); font-size:11px; padding:4px 8px; border-radius:6px; width:130px; outline:none; font-family:'JetBrains Mono', monospace;">
       </div>
@@ -821,6 +865,7 @@
   <script>
     const state = { slides: [], active: 0, activePart: 0, zoom: 100, page: "deck", rawMarkdown: "" };
     const byId = (id) => document.getElementById(id);
+    const isStaticHost = location.protocol === "file:" || location.hostname.endsWith(".github.io");
 
     // Setting for custom backend base URL / port
     let apiBase = localStorage.getItem("api_base_url") || "";
@@ -1052,6 +1097,26 @@
         .replace(/`(.+?)`/g, "<code>$1</code>");
     }
 
+    function safeImageUrl(value) {
+      const url = value.trim();
+      if (/^https?:\/\//i.test(url) || /^\/?assets\/[a-zA-Z0-9_./-]+$/.test(url)) {
+        return url;
+      }
+      return "";
+    }
+
+    function renderImage(markdown) {
+      const match = markdown.match(/^!\[([^\]]*)\]\((\S+?)(?:\s+["']([^"']+)["'])?\)$/);
+      if (!match) return "";
+      const url = safeImageUrl(match[2]);
+      if (!url) {
+        return `<div class="chart-error">Image URL rejected: ${escapeHtml(match[2])}</div>`;
+      }
+      const alt = escapeHtml(match[1] || "Slide image");
+      const caption = escapeHtml(match[3] || match[1] || "");
+      return `<figure><img src="${escapeHtml(url)}" alt="${alt}" loading="lazy" decoding="async">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+    }
+
     function renderMarkdown(markdown) {
       const codeBlockRegex = /```[\s\S]*?```/g;
       const codeBlocks = [];
@@ -1068,6 +1133,9 @@
         if (lang === "mermaid") {
           return `<div class="mermaid-container"><pre class="mermaid">${content}</pre></div>`;
         }
+        if (lang === "chart") {
+          return `<div class="chart-container"><canvas class="chart-canvas" data-chart="${escapeHtml(encodeURIComponent(content))}"></canvas></div>`;
+        }
         return `<pre><code${lang ? ` class="language-${lang}"` : ""}>${escapeHtml(content)}</code></pre>`;
       }
 
@@ -1083,6 +1151,9 @@
         if (trimmed.startsWith("<div") && trimmed.endsWith("</div>")) {
           return trimmed;
         }
+
+        const image = renderImage(trimmed);
+        if (image) return image;
 
         const lines = trimmed.split("\n");
 
@@ -1110,6 +1181,62 @@
       }).join("");
 
       return html.replace(/__CODE_BLOCK_(\d+)__/g, (match, idx) => formatCodeBlock(idx));
+    }
+
+    function parseChartSpec(raw) {
+      const input = JSON.parse(raw);
+      if (!input || !["bar", "line"].includes(input.type)) {
+        throw new Error("Chart type must be bar or line.");
+      }
+      if (!Array.isArray(input.labels) || !Array.isArray(input.datasets)) {
+        throw new Error("Chart labels and datasets must be arrays.");
+      }
+      const labels = input.labels.slice(0, 50).map(value => String(value).slice(0, 80));
+      const datasets = input.datasets.slice(0, 10).map(dataset => {
+        if (!dataset || !Array.isArray(dataset.data)) throw new Error("Each dataset needs a data array.");
+        return {
+          label: String(dataset.label || "Series").slice(0, 80),
+          data: dataset.data.slice(0, labels.length).map(value => {
+            const number = Number(value);
+            if (!Number.isFinite(number)) throw new Error("Chart data values must be numbers.");
+            return number;
+          }),
+          borderWidth: 2,
+          borderColor: dataset.color || "#818cf8",
+          backgroundColor: dataset.color || "#818cf8",
+          tension: input.type === "line" ? 0.25 : 0
+        };
+      });
+      return {
+        type: input.type,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: { display: Boolean(input.title), text: String(input.title || "").slice(0, 120), color: "#cbd5e1" },
+            legend: { labels: { color: "#94a3b8" } }
+          },
+          scales: {
+            x: { title: { display: Boolean(input.xAxisLabel), text: String(input.xAxisLabel || ""), color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,.12)" } },
+            y: { title: { display: Boolean(input.yAxisLabel), text: String(input.yAxisLabel || ""), color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,.12)" }, beginAtZero: true }
+          }
+        }
+      };
+    }
+
+    function initCharts() {
+      document.querySelectorAll(".chart-canvas").forEach(canvas => {
+        try {
+          if (typeof Chart === "undefined") throw new Error("Chart.js did not load.");
+          new Chart(canvas, parseChartSpec(decodeURIComponent(canvas.dataset.chart)));
+        } catch (error) {
+          const message = document.createElement("div");
+          message.className = "chart-error";
+          message.textContent = `Chart could not render: ${error.message}`;
+          canvas.parentElement.replaceWith(message);
+        }
+      });
     }
 
     async function loadSlides() {
@@ -1190,6 +1317,7 @@
 
       // Initialize interactive widgets
       initInteractiveWidgets();
+      initCharts();
 
       // Initialize mermaid diagrams
       if (typeof mermaid !== "undefined") {
@@ -1693,6 +1821,9 @@
     });
 
     const apiBaseInput = byId("apiBaseInput");
+    if (isStaticHost) {
+      byId("portSettings").style.display = "none";
+    }
     if (apiBaseInput) {
       apiBaseInput.value = localStorage.getItem("api_base_url") || "";
       apiBase = apiBaseInput.value;
@@ -1774,6 +1905,8 @@ flowchart LR
 
 An agentic AI workflow is a process where an LLM-based application executes **multiple steps** to complete a task. Each step can involve reasoning, calling tools, or reflecting on intermediate results.
 
+![DeepLearning.AI comparison of non-agentic and agentic workflows](assets/reference-slides/agentic-workflow-m1-p03.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 1, page 3.")
+
 **Why now?**
 - Large Language Models have crossed a threshold of capability
 - No longer just models — they are **components in larger systems**
@@ -1784,6 +1917,58 @@ An agentic AI workflow is a process where an LLM-based application executes **mu
 - Much better performance than single-shot generation
 - Faster than humans because of parallelization
 - Modular: can add or update tools, swap out models
+
+---
+
+# Slide: What Is an Agent?
+## category: Introduction
+## subtitle: The LLM is the reasoning engine; the agent is the complete system around it
+## source: DeepLearning.AI M1 — Agentic AI Workflows and Building Blocks, pp. 4, 7, 25; DeepLearning.AI M3 — Tool Use and MCP, pp. 3-4, 21
+## takeaway: An agent is a goal-directed loop that combines an LLM with context, tools, control flow, and feedback. MCP connects tools to the system; it is not the agent by itself.
+
+**An LLM alone generates a response. An agent uses the LLM to decide what to do next.**
+
+```mermaid
+flowchart LR
+    User(["Goal"]) --> Agent
+
+    subgraph Agent["Agent"]
+        direction TB
+        Context["Context + Memory"] --> LLM["LLM<br/>decides next action"]
+        LLM --> Loop["Observe → Act → Reflect"]
+        Loop -.-> LLM
+    end
+
+    Agent --> MCP["MCP<br/>tool interface"]
+    MCP --> Tools["Tools + APIs"]
+    MCP --> Data["Retrieval + Data"]
+    MCP --> Code["Code Execution"]
+
+    Tools & Data & Code --> Feedback["Results + Feedback"]
+    Feedback --> Agent
+    Agent --> Result(["Result"])
+
+    classDef core fill:#312e81,stroke:#a5b4fc,color:#fff,stroke-width:2px;
+    classDef interface fill:#064e3b,stroke:#6ee7b7,color:#fff,stroke-width:2px;
+    classDef capability fill:#172033,stroke:#64748b,color:#e2e8f0;
+    classDef terminal fill:#172033,stroke:#818cf8,color:#fff,stroke-width:2px;
+    class Agent,LLM,Loop core;
+    class MCP interface;
+    class Context,Tools,Data,Code,Feedback capability;
+    class User,Result terminal;
+```
+
+**Put together, an agent has:**
+- **A goal and instructions** — what outcome to pursue and what boundaries to follow
+- **An LLM** — interprets the current state, reasons, plans, and chooses the next action
+- **Context, memory, and retrieval** — supplies relevant state beyond a single stateless call
+- **Tools** — APIs, web search, databases, code execution, and other AI models that let the system act
+- **MCP or another tool interface** — standardizes how tools are discovered and invoked
+- **A control and feedback loop** — observes results, errors, or human review and adapts the next step
+
+> **Useful shorthand:** `Agent = LLM + context + tools + control loop + feedback`
+
+**Not every tool-using LLM is equally agentic.** In Andrew Ng's framing, agenticness is a spectrum: less-autonomous systems follow predetermined steps, while more-autonomous systems decide which tools and steps to use.
 
 ---
 
@@ -1870,6 +2055,22 @@ An agentic AI workflow is a process where an LLM-based application executes **mu
 - Specify the criteria to check
 - Example: "Review the domain names. Check if each is easy to pronounce. Consider negative meanings in other languages."
 
+```chart
+{
+  "type": "bar",
+  "title": "Reflection improves performance across representative tasks",
+  "labels": ["Sentiment reversal", "Dialogue response", "Code optimization", "Code readability", "Math reasoning"],
+  "datasets": [
+    {"label": "Direct generation", "data": [28, 54, 28, 45, 58], "color": "#64748b"},
+    {"label": "With reflection", "data": [42, 72, 40, 65, 78], "color": "#818cf8"}
+  ],
+  "xAxisLabel": "Task",
+  "yAxisLabel": "Performance (%)"
+}
+```
+
+> Approximate values transcribed from the chart in DeepLearning.AI Module 2, page 10; use the source slide for the authoritative visual.
+
 [button: run_reflection | label="Run a coder-critic reflection loop"]
 
 ---
@@ -1910,6 +2111,8 @@ response = client.chat.completions.create(
 **Code execution as a tool:** instead of building many small tools, let the LLM write and execute code directly — more flexible and performant.
 
 **MCP (Model Context Protocol):** Anthropic's open standard for tool discovery and invocation. Instead of m×n custom integrations, you get m+n standardized connections — analogous to USB.
+
+![DeepLearning.AI Model Context Protocol integration comparison](assets/reference-slides/tool-use-mcp-m3-p21.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 3, page 21.")
 
 [button: simulate_mcp | label="Simulate an MCP tool call"]
 
@@ -1981,6 +2184,22 @@ Research shows code-based planning consistently outperforms tool-based planning 
 
 **Multiagent Debate** improves factuality — Biographies: 66→74%, MMLU: 64→71%, Chess: 29→45%.
 
+```chart
+{
+  "type": "bar",
+  "title": "Single-agent versus multi-agent debate",
+  "labels": ["Biographies", "MMLU", "Chess move"],
+  "datasets": [
+    {"label": "Single agent", "data": [66.0, 63.9, 29.3], "color": "#64748b"},
+    {"label": "Multi-agent", "data": [73.8, 71.1, 45.2], "color": "#10b981"}
+  ],
+  "xAxisLabel": "Task",
+  "yAxisLabel": "Performance (%)"
+}
+```
+
+![DeepLearning.AI multiagent debate results](assets/reference-slides/multiagent-debate-m1-p38.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 1, page 38.")
+
 **A question worth sitting with:** Is a multi-agent system strictly more powerful than a single agent? In what ways yes? In what ways no? At what cost?
 
 [button: simulate_multiagent | label="Simulate a multi-agent coordination"]
@@ -2008,6 +2227,8 @@ Research shows code-based planning consistently outperforms tool-based planning 
 - Component evals provide clearer signal and faster iteration
 
 **Error analysis with traces:**
+
+![DeepLearning.AI example of inspecting a research-agent trace](assets/reference-slides/evaluation-traces-m4-p15.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 4, page 15.")
 1. Run the workflow on a test set
 2. Examine traces to identify which component failed
 3. Count error types: "Bad search terms 5% | Low quality results 45% | Poor source selection 10%"

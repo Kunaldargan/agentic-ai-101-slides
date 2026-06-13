@@ -1,3 +1,6 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Local source repository used only for research; not required by the deck or Pages.
+references/deeplearning-ai/agentic-ai-public/

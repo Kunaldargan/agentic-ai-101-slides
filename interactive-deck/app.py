@@ -5,20 +5,38 @@ from __future__ import annotations
 
 import argparse
 import json
+import mimetypes
 import re
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 
 BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+ASSETS_DIR = ROOT_DIR / "assets"
 SLIDES_PATH = BASE_DIR / "slides.md"
 TEMPLATE_PATH = BASE_DIR / "templates" / "index.html"
 MAX_SAVE_BYTES = 1_000_000
 CONTROL_PATTERN = re.compile(
     r"^\[button:\s*([a-zA-Z0-9_-]+)\s*\|\s*label=(?:\"([^\"]+)\"|'([^']+)'|([^\]]+))\]$"
 )
+
+
+def resolve_asset_path(request_path: str) -> Path | None:
+    """Resolve an /assets request without allowing traversal outside assets."""
+    decoded_path = unquote(urlsplit(request_path).path)
+    if not decoded_path.startswith("/assets/"):
+        return None
+
+    candidate = (ROOT_DIR / decoded_path.lstrip("/")).resolve()
+    try:
+        candidate.relative_to(ASSETS_DIR.resolve())
+    except ValueError:
+        return None
+    return candidate if candidate.is_file() else None
 
 
 def parse_slides(markdown: str) -> list[dict[str, Any]]:
@@ -433,7 +451,9 @@ class DeckHandler(BaseHTTPRequestHandler):
         self.wfile.write(encoded)
 
     def do_GET(self) -> None:
-        if self.path == "/":
+        request_path = urlsplit(self.path).path
+
+        if request_path == "/":
             content = TEMPLATE_PATH.read_bytes()
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -442,16 +462,31 @@ class DeckHandler(BaseHTTPRequestHandler):
             self.wfile.write(content)
             return
 
-        if self.path == "/api/slides":
+        if request_path.startswith("/assets/"):
+            asset_path = resolve_asset_path(self.path)
+            if asset_path is None:
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            content = asset_path.read_bytes()
+            content_type = mimetypes.guess_type(asset_path.name)[0] or "application/octet-stream"
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(content)))
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.end_headers()
+            self.wfile.write(content)
+            return
+
+        if request_path == "/api/slides":
             markdown = SLIDES_PATH.read_text(encoding="utf-8")
             self.send_json({"success": True, "slides": parse_slides(markdown)})
             return
 
-        if self.path == "/api/raw-slides":
+        if request_path == "/api/raw-slides":
             self.send_json({"success": True, "markdown": SLIDES_PATH.read_text(encoding="utf-8")})
             return
 
-        if self.path == "/api/notes":
+        if request_path == "/api/notes":
             notes_path = BASE_DIR / "notes.md"
             content = ""
             if notes_path.exists():
@@ -511,7 +546,7 @@ def compile_static_index() -> None:
         
         compiled = template.replace("</body>", f"{embedded_tag}\n</body>")
             
-        ROOT_INDEX_PATH = BASE_DIR.parent / "index.html"
+        ROOT_INDEX_PATH = ROOT_DIR / "index.html"
         ROOT_INDEX_PATH.write_text(compiled, encoding="utf-8")
         print(f"[build] Standalone github.io index.html compiled successfully at: {ROOT_INDEX_PATH}")
     except Exception as e:
@@ -522,10 +557,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Serve the grounded Agentic AI Markdown deck.")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--build-only",
+        action="store_true",
+        help="Compile the static root index.html and exit without starting the server.",
+    )
     args = parser.parse_args()
 
     # Pre-compile the static index.html at startup
     compile_static_index()
+    if args.build_only:
+        return
 
     server = ThreadingHTTPServer((args.host, args.port), DeckHandler)
     print(f"Grounded deck: http://{args.host}:{args.port}")

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -282,6 +283,49 @@
       text-transform: uppercase;
     }
     .prose td { color: var(--muted); }
+    .prose figure {
+      margin: 18px 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-solid);
+      box-shadow: var(--shadow);
+    }
+    .prose figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 160px;
+      object-fit: contain;
+      background: var(--soft);
+    }
+    .prose figcaption {
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .chart-container {
+      position: relative;
+      min-height: 320px;
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-solid);
+      box-shadow: var(--shadow);
+    }
+    .chart-error {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border: 1px solid color-mix(in srgb, #ef4444 55%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, #ef4444 10%, transparent);
+      color: #f87171;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
 
     /* ─── Metadata bar ─── */
     .meta-bar {
@@ -754,7 +798,7 @@
       </div>
     </div>
     <div class="header-actions" style="display:flex; align-items:center; gap:8px;">
-      <div class="port-settings" style="display:flex; align-items:center; gap:6px; margin-right:12px;">
+      <div class="port-settings" id="portSettings" style="display:flex; align-items:center; gap:6px; margin-right:12px;">
         <label for="apiBaseInput" style="font-size:10px; color:var(--muted); font-weight:600;">API URL/Port:</label>
         <input type="text" id="apiBaseInput" placeholder="http://127.0.0.1:8000" style="background:var(--soft); border:1px solid var(--line); color:var(--text); font-size:11px; padding:4px 8px; border-radius:6px; width:130px; outline:none; font-family:'JetBrains Mono', monospace;">
       </div>
@@ -821,6 +865,7 @@
   <script>
     const state = { slides: [], active: 0, activePart: 0, zoom: 100, page: "deck", rawMarkdown: "" };
     const byId = (id) => document.getElementById(id);
+    const isStaticHost = location.protocol === "file:" || location.hostname.endsWith(".github.io");
 
     // Setting for custom backend base URL / port
     let apiBase = localStorage.getItem("api_base_url") || "";
@@ -1052,6 +1097,26 @@
         .replace(/`(.+?)`/g, "<code>$1</code>");
     }
 
+    function safeImageUrl(value) {
+      const url = value.trim();
+      if (/^https?:\/\//i.test(url) || /^\/?assets\/[a-zA-Z0-9_./-]+$/.test(url)) {
+        return url;
+      }
+      return "";
+    }
+
+    function renderImage(markdown) {
+      const match = markdown.match(/^!\[([^\]]*)\]\((\S+?)(?:\s+["']([^"']+)["'])?\)$/);
+      if (!match) return "";
+      const url = safeImageUrl(match[2]);
+      if (!url) {
+        return `<div class="chart-error">Image URL rejected: ${escapeHtml(match[2])}</div>`;
+      }
+      const alt = escapeHtml(match[1] || "Slide image");
+      const caption = escapeHtml(match[3] || match[1] || "");
+      return `<figure><img src="${escapeHtml(url)}" alt="${alt}" loading="lazy" decoding="async">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+    }
+
     function renderMarkdown(markdown) {
       const codeBlockRegex = /```[\s\S]*?```/g;
       const codeBlocks = [];
@@ -1068,6 +1133,9 @@
         if (lang === "mermaid") {
           return `<div class="mermaid-container"><pre class="mermaid">${content}</pre></div>`;
         }
+        if (lang === "chart") {
+          return `<div class="chart-container"><canvas class="chart-canvas" data-chart="${escapeHtml(encodeURIComponent(content))}"></canvas></div>`;
+        }
         return `<pre><code${lang ? ` class="language-${lang}"` : ""}>${escapeHtml(content)}</code></pre>`;
       }
 
@@ -1083,6 +1151,9 @@
         if (trimmed.startsWith("<div") && trimmed.endsWith("</div>")) {
           return trimmed;
         }
+
+        const image = renderImage(trimmed);
+        if (image) return image;
 
         const lines = trimmed.split("\n");
 
@@ -1110,6 +1181,62 @@
       }).join("");
 
       return html.replace(/__CODE_BLOCK_(\d+)__/g, (match, idx) => formatCodeBlock(idx));
+    }
+
+    function parseChartSpec(raw) {
+      const input = JSON.parse(raw);
+      if (!input || !["bar", "line"].includes(input.type)) {
+        throw new Error("Chart type must be bar or line.");
+      }
+      if (!Array.isArray(input.labels) || !Array.isArray(input.datasets)) {
+        throw new Error("Chart labels and datasets must be arrays.");
+      }
+      const labels = input.labels.slice(0, 50).map(value => String(value).slice(0, 80));
+      const datasets = input.datasets.slice(0, 10).map(dataset => {
+        if (!dataset || !Array.isArray(dataset.data)) throw new Error("Each dataset needs a data array.");
+        return {
+          label: String(dataset.label || "Series").slice(0, 80),
+          data: dataset.data.slice(0, labels.length).map(value => {
+            const number = Number(value);
+            if (!Number.isFinite(number)) throw new Error("Chart data values must be numbers.");
+            return number;
+          }),
+          borderWidth: 2,
+          borderColor: dataset.color || "#818cf8",
+          backgroundColor: dataset.color || "#818cf8",
+          tension: input.type === "line" ? 0.25 : 0
+        };
+      });
+      return {
+        type: input.type,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: { display: Boolean(input.title), text: String(input.title || "").slice(0, 120), color: "#cbd5e1" },
+            legend: { labels: { color: "#94a3b8" } }
+          },
+          scales: {
+            x: { title: { display: Boolean(input.xAxisLabel), text: String(input.xAxisLabel || ""), color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,.12)" } },
+            y: { title: { display: Boolean(input.yAxisLabel), text: String(input.yAxisLabel || ""), color: "#94a3b8" }, ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,.12)" }, beginAtZero: true }
+          }
+        }
+      };
+    }
+
+    function initCharts() {
+      document.querySelectorAll(".chart-canvas").forEach(canvas => {
+        try {
+          if (typeof Chart === "undefined") throw new Error("Chart.js did not load.");
+          new Chart(canvas, parseChartSpec(decodeURIComponent(canvas.dataset.chart)));
+        } catch (error) {
+          const message = document.createElement("div");
+          message.className = "chart-error";
+          message.textContent = `Chart could not render: ${error.message}`;
+          canvas.parentElement.replaceWith(message);
+        }
+      });
     }
 
     async function loadSlides() {
@@ -1190,6 +1317,7 @@
 
       // Initialize interactive widgets
       initInteractiveWidgets();
+      initCharts();
 
       // Initialize mermaid diagrams
       if (typeof mermaid !== "undefined") {
@@ -1693,6 +1821,9 @@
     });
 
     const apiBaseInput = byId("apiBaseInput");
+    if (isStaticHost) {
+      byId("portSettings").style.display = "none";
+    }
     if (apiBaseInput) {
       apiBaseInput.value = localStorage.getItem("api_base_url") || "";
       apiBase = apiBaseInput.value;

@@ -24,6 +24,8 @@ flowchart LR
 
 An agentic AI workflow is a process where an LLM-based application executes **multiple steps** to complete a task. Each step can involve reasoning, calling tools, or reflecting on intermediate results.
 
+![DeepLearning.AI comparison of non-agentic and agentic workflows](assets/reference-slides/agentic-workflow-m1-p03.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 1, page 3.")
+
 **Why now?**
 - Large Language Models have crossed a threshold of capability
 - No longer just models — they are **components in larger systems**
@@ -34,6 +36,58 @@ An agentic AI workflow is a process where an LLM-based application executes **mu
 - Much better performance than single-shot generation
 - Faster than humans because of parallelization
 - Modular: can add or update tools, swap out models
+
+---
+
+# Slide: What Is an Agent?
+## category: Introduction
+## subtitle: The LLM is the reasoning engine; the agent is the complete system around it
+## source: DeepLearning.AI M1 — Agentic AI Workflows and Building Blocks, pp. 4, 7, 25; DeepLearning.AI M3 — Tool Use and MCP, pp. 3-4, 21
+## takeaway: An agent is a goal-directed loop that combines an LLM with context, tools, control flow, and feedback. MCP connects tools to the system; it is not the agent by itself.
+
+**An LLM alone generates a response. An agent uses the LLM to decide what to do next.**
+
+```mermaid
+flowchart LR
+    User(["Goal"]) --> Agent
+
+    subgraph Agent["Agent"]
+        direction TB
+        Context["Context + Memory"] --> LLM["LLM<br/>decides next action"]
+        LLM --> Loop["Observe → Act → Reflect"]
+        Loop -.-> LLM
+    end
+
+    Agent --> MCP["MCP<br/>tool interface"]
+    MCP --> Tools["Tools + APIs"]
+    MCP --> Data["Retrieval + Data"]
+    MCP --> Code["Code Execution"]
+
+    Tools & Data & Code --> Feedback["Results + Feedback"]
+    Feedback --> Agent
+    Agent --> Result(["Result"])
+
+    classDef core fill:#312e81,stroke:#a5b4fc,color:#fff,stroke-width:2px;
+    classDef interface fill:#064e3b,stroke:#6ee7b7,color:#fff,stroke-width:2px;
+    classDef capability fill:#172033,stroke:#64748b,color:#e2e8f0;
+    classDef terminal fill:#172033,stroke:#818cf8,color:#fff,stroke-width:2px;
+    class Agent,LLM,Loop core;
+    class MCP interface;
+    class Context,Tools,Data,Code,Feedback capability;
+    class User,Result terminal;
+```
+
+**Put together, an agent has:**
+- **A goal and instructions** — what outcome to pursue and what boundaries to follow
+- **An LLM** — interprets the current state, reasons, plans, and chooses the next action
+- **Context, memory, and retrieval** — supplies relevant state beyond a single stateless call
+- **Tools** — APIs, web search, databases, code execution, and other AI models that let the system act
+- **MCP or another tool interface** — standardizes how tools are discovered and invoked
+- **A control and feedback loop** — observes results, errors, or human review and adapts the next step
+
+> **Useful shorthand:** `Agent = LLM + context + tools + control loop + feedback`
+
+**Not every tool-using LLM is equally agentic.** In Andrew Ng's framing, agenticness is a spectrum: less-autonomous systems follow predetermined steps, while more-autonomous systems decide which tools and steps to use.
 
 ---
 
@@ -120,6 +174,22 @@ An agentic AI workflow is a process where an LLM-based application executes **mu
 - Specify the criteria to check
 - Example: "Review the domain names. Check if each is easy to pronounce. Consider negative meanings in other languages."
 
+```chart
+{
+  "type": "bar",
+  "title": "Reflection improves performance across representative tasks",
+  "labels": ["Sentiment reversal", "Dialogue response", "Code optimization", "Code readability", "Math reasoning"],
+  "datasets": [
+    {"label": "Direct generation", "data": [28, 54, 28, 45, 58], "color": "#64748b"},
+    {"label": "With reflection", "data": [42, 72, 40, 65, 78], "color": "#818cf8"}
+  ],
+  "xAxisLabel": "Task",
+  "yAxisLabel": "Performance (%)"
+}
+```
+
+> Approximate values transcribed from the chart in DeepLearning.AI Module 2, page 10; use the source slide for the authoritative visual.
+
 [button: run_reflection | label="Run a coder-critic reflection loop"]
 
 ---
@@ -160,6 +230,8 @@ response = client.chat.completions.create(
 **Code execution as a tool:** instead of building many small tools, let the LLM write and execute code directly — more flexible and performant.
 
 **MCP (Model Context Protocol):** Anthropic's open standard for tool discovery and invocation. Instead of m×n custom integrations, you get m+n standardized connections — analogous to USB.
+
+![DeepLearning.AI Model Context Protocol integration comparison](assets/reference-slides/tool-use-mcp-m3-p21.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 3, page 21.")
 
 [button: simulate_mcp | label="Simulate an MCP tool call"]
 
@@ -231,6 +303,22 @@ Research shows code-based planning consistently outperforms tool-based planning 
 
 **Multiagent Debate** improves factuality — Biographies: 66→74%, MMLU: 64→71%, Chess: 29→45%.
 
+```chart
+{
+  "type": "bar",
+  "title": "Single-agent versus multi-agent debate",
+  "labels": ["Biographies", "MMLU", "Chess move"],
+  "datasets": [
+    {"label": "Single agent", "data": [66.0, 63.9, 29.3], "color": "#64748b"},
+    {"label": "Multi-agent", "data": [73.8, 71.1, 45.2], "color": "#10b981"}
+  ],
+  "xAxisLabel": "Task",
+  "yAxisLabel": "Performance (%)"
+}
+```
+
+![DeepLearning.AI multiagent debate results](assets/reference-slides/multiagent-debate-m1-p38.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 1, page 38.")
+
 **A question worth sitting with:** Is a multi-agent system strictly more powerful than a single agent? In what ways yes? In what ways no? At what cost?
 
 [button: simulate_multiagent | label="Simulate a multi-agent coordination"]
@@ -258,6 +346,8 @@ Research shows code-based planning consistently outperforms tool-based planning 
 - Component evals provide clearer signal and faster iteration
 
 **Error analysis with traces:**
+
+![DeepLearning.AI example of inspecting a research-agent trace](assets/reference-slides/evaluation-traces-m4-p15.png "Exact reference slide: DeepLearning.AI Agentic AI learner slides, Module 4, page 15.")
 1. Run the workflow on a test set
 2. Examine traces to identify which component failed
 3. Count error types: "Bad search terms 5% | Low quality results 45% | Poor source selection 10%"
